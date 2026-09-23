@@ -29,6 +29,33 @@ final class ChinLearningCoreTests: XCTestCase {
         XCTAssertEqual(repository.snapshot.mistakes.first?.reviewCount, 0)
     }
 
+    /// 合并写入必须真的落盘：App 里没人手动 flush，0.25 秒后也要能在重载后看到数据。
+    func testDebouncedWritePersistsWithoutManualFlush() {
+        let defaults = makeDefaults()
+        let repository = ChinLearningRepository(defaults: defaults)
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+
+        repository.recordPractice(
+            questionID: "reading-debounced-1",
+            moduleID: "reading",
+            skill: "人物形象",
+            prompt: "这段文字表现了人物怎样的品质？",
+            selectedAnswer: "胆小怕事",
+            correctAnswer: "乐于助人",
+            explanation: "行动细节是判断人物品质的证据。",
+            isCorrect: false,
+            date: date
+        )
+
+        let persisted = XCTestExpectation(description: "等待合并写入落盘")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { persisted.fulfill() }
+        wait(for: [persisted], timeout: 3)
+
+        let reloaded = ChinLearningRepository(defaults: defaults)
+        XCTAssertEqual(reloaded.snapshot.practiceCount, 1, "合并写入没有落盘，学习进度会丢")
+        XCTAssertEqual(reloaded.snapshot.mistakes.first?.questionID, "reading-debounced-1")
+    }
+
     func testOldMistakeSnapshotDecodesWithoutQuestionMetadata() throws {
         let json = "{\"id\":\"old-1\",\"questionID\":\"old-1\",\"moduleID\":\"reading\",\"skill\":\"人物形象\",\"prompt\":\"题目\",\"selectedAnswer\":\"A\",\"correctAnswer\":\"B\",\"explanation\":\"依据\",\"reviewCount\":0,\"isResolved\":false,\"lastAttemptAt\":0}".data(using: .utf8)!
         let record = try JSONDecoder().decode(ChinMistakeRecord.self, from: json)
@@ -51,6 +78,9 @@ final class ChinLearningCoreTests: XCTestCase {
             checklist: ["有文本证据": true, "观点说清楚": true, "语言完整": false],
             date: date
         )
+
+        // 落盘是 0.25 秒合并写入，验证「重载后还在」前先显式 flush
+        repository.flushNow()
 
         let reloaded = ChinLearningRepository(defaults: defaults)
 
@@ -230,6 +260,8 @@ final class ChinLearningCoreTests: XCTestCase {
             date: date
         )
 
+        // 同上：合并写入，重载前先落盘
+        repository.flushNow()
         let reloaded = ChinLearningRepository(defaults: defaults)
         let mistake = reloaded.snapshot.mistakes.first
 

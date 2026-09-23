@@ -104,7 +104,10 @@ public final class ChinLearningRepository {
         persist()
     }
 
-    /// 合并写入：一次作答里的多次改动只在 0.25 秒后落盘一次。
+    /// 合并写入：一次作答里的多次改动只在 0.25 秒后落盘一次（避免作答时主线程卡顿）。
+    ///
+    /// 合约：调用任何写入接口后，快照立即生效；落盘最迟 0.25 秒后完成，
+    /// App 进入后台时会立即 flush，流程里需要立刻见到落盘结果时可以手动调用 `flushNow()`。
     private var needsSave = false
     private var saveScheduled = false
 

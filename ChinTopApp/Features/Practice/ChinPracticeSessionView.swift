@@ -33,6 +33,23 @@ struct ChinPracticeSessionView: View {
     }
 
     var body: some View {
+        Group {
+            if questions.isEmpty {
+                ChinEmptyState(
+                    title: "这一组还没有题目",
+                    systemImage: "tray",
+                    message: "换一个知识点或专题，回到列表重新选一组。"
+                )
+                .background(Color.chinPaper.ignoresSafeArea())
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+            } else {
+                sessionBody
+            }
+        }
+    }
+
+    private var sessionBody: some View {
         VStack(spacing: 0) {
             ChinProgressHeader(current: index + 1, total: questions.count, caption: title)
             Divider()
@@ -129,7 +146,7 @@ struct ChinSessionSummaryView: View {
                 .foregroundStyle(Color.chinInkSoft)
                 .multilineTextAlignment(.center)
             Button(action: onFinish) {
-                Label("回到练习", systemImage: "arrow.backward")
+                Label("回到本组练习", systemImage: "xmark.circle")
                     .frame(maxWidth: .infinity)
                     .padding()
             }

@@ -87,8 +87,9 @@
 swift test
 ```
 
-- 共 38 项：`ChinQuestionBankTests` 13 项全通过（新增 112 题后仍全绿）、`ChinLearningBridgesTests` 3 项全通过。
-- `ChinLearningCoreTests` 仍是既有的 2 个持久化用例失败（共 12 条断言失败），属 `swift test`（macOS 目标）下的老问题：`testCompletedTaskAndPortfolioSurviveRepositoryReload`、`testNewMistakeRecordPersistsQuestionMetadataAndSurvivesReload`。不要顺手修，等有 iOS 环境时单独复核。
+- 共 39 项，**全部通过**：`ChinQuestionBankTests` 13 项、`ChinLearningPathTests` 7 项、`ChinLearningCoreTests` 16 项、`ChinLearningBridgesTests` 3 项。
+- 原先长期失败的 2 个持久化用例已澄清并修好：`persist()` 是 0.25 秒合并写入（commit 43c9d8a 为修答题卡顿而做），那两个用例却要求「写完立刻重载就能读到」，属于测试的合约与实现不一致，不是丢数据。现在它们在重载前显式 `flushNow()`，另新增 `testDebouncedWritePersistsWithoutManualFlush` 证明不手动 flush 时合并写入也会落盘。
+- **不要再改回同步落盘**：那是 43c9d8a 修主线程卡顿的关键改动；要落盘就调公开的 `flushNow()`。
 - 覆盖权重题量、题干唯一、选项去重、知识点-学段覆盖、来源诚信标注、能力映射有效性、错题元数据落库重载、旧快照（缺 `completedTaskKeys`/题目元数据）解码、方法卡关联、成长报告、跨周计划、任务完成日期语义、错题反查学习路径、能力语义色映射。
 
 Catalyst 编译已通过：

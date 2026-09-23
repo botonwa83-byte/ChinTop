@@ -108,7 +108,7 @@
 		A5F6527B4FD204AA74ECF424 /* ChinLearningPathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPathView.swift; sourceTree = "<group>"; };
 		A91655C0CD84CD9CC64147BA /* ChinPracticeSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPracticeSessionView.swift; sourceTree = "<group>"; };
 		B6A036FA227F86F8DDADB831 /* ChinKnowledgePointPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinKnowledgePointPracticeView.swift; sourceTree = "<group>"; };
-		BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BB68ADDBA62B9ED59B4E4F42 /* ChinAppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinAppearanceManager.swift; sourceTree = "<group>"; };
 		BD546BD38DA581DA0CB13C57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C665468B126446D2EB273A10 /* ChinCapability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinCapability.swift; sourceTree = "<group>"; };
@@ -119,7 +119,7 @@
 		EFC9F01341B6EF25D21BE8E2 /* ChinQuestionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinQuestionCard.swift; sourceTree = "<group>"; };
 		F047C5EAFA576EC66612C6F4 /* ChinDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinDesignSystem.swift; sourceTree = "<group>"; };
 		FBF42451A5ACFFD937BCCB16 /* ChinHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinHomeView.swift; sourceTree = "<group>"; };
-		FDF959C5695D1C36D36A61C8 /* ChinTop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChinTop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDF959C5695D1C36D36A61C8 /* ChinTop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChinTop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF4267CB99238C5B39E5CF73 /* ChinPortfolio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPortfolio.swift; sourceTree = "<group>"; };
 		FF7941678E1E22C8B098E98B /* ChinWeeklyPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinWeeklyPlanView.swift; sourceTree = "<group>"; };
 		FFD2FE31A941F8F33C53F156 /* ChinLearningSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningSnapshot.swift; sourceTree = "<group>"; };
@@ -404,8 +404,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = F0F75A9813E3D4C27CE98505 /* Build configuration list for PBXProject "ChinTop" */;
 			developmentRegion = en;
@@ -557,6 +555,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = Z7F8BY55DS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ChinTop;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -710,6 +709,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = Z7F8BY55DS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ChinTop;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

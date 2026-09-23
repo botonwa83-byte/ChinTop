@@ -39,7 +39,7 @@ enum ChinFamilyApp: String, CaseIterable, Identifiable {
 
     var tint: Color {
         switch self {
-        case .chin: return .pink
+        case .chin: return Color.chinCinnabar
         case .math: return .orange
         case .eng: return .purple
         }
@@ -160,7 +160,7 @@ struct ChinMilkTeaPitchCard: View {
             VStack(alignment: .leading, spacing: ChinSpacing.sm) {
                 pitchRow("奶茶：一口的快乐，两个小时就忘", tint: .secondary)
                 pitchRow("解锁：不再「读懂了写不出」，证据 → 采分点 → 表达三步走", tint: .green)
-                pitchRow("今天少喝一杯奶茶，作文里多一份稳稳拿到的采分点", tint: .pink)
+                pitchRow("今天少喝一杯奶茶，作文里多一份稳稳拿到的采分点", tint: Color.chinCinnabar)
             }
             Text("免费内容永久保留：先逛一圈再决定，想通了回来，价格不变。")
                 .font(ChinFont.caption)
@@ -212,7 +212,7 @@ struct ChinUnlockAskCard: View {
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, ChinSpacing.md)
-                    .background(.pink, in: RoundedRectangle(cornerRadius: ChinRadius.panel))
+                    .background(Color.chinCinnabar, in: RoundedRectangle(cornerRadius: ChinRadius.panel))
             }
             .buttonStyle(.plain)
             Button(action: onBrowse) {

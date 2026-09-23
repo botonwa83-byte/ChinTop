@@ -81,17 +81,15 @@
 - 能力映射改为知识点 ID 表驱动（`ChinCapability.capabilityID(knowledgePointID:moduleID:skill:)`），旧数据无知识点 ID 时回退中文关键词匹配。
 - 错题元数据链路打通：`recordPractice` 全链路传递 `gradeID`/`knowledgePointID`/`difficulty`，旧错题再次作答时同步更新；旧快照解码保持兼容。
 
-## 当前验证证据
-
-2026 年 9 月 11 日已验证：
+## 当前验证证据（2026-09-23 复核）
 
 ```bash
 swift test
 ```
 
-- `ChinQuestionBankTests` 13 项全通过（新增 112 题后仍全绿）。
-- 覆盖权重题量、题干唯一、选项去重、知识点-学段覆盖、来源诚信标注、能力映射有效性、错题元数据落库重载、旧快照（缺 `completedTaskKeys`/题目元数据）解码、方法卡关联、成长报告、跨周计划。
-- 已知非本次引入的失败：`ChinLearningCoreTests` 中 2 个持久化用例（`testCompletedTaskAndPortfolioSurviveRepositoryReload`、`testNewMistakeRecordPersistsQuestionMetadataAndSurvivesReload`）在 `swift test`（macOS 目标）下共 12 条断言失败；用 `git stash` 回退题库改动后同样失败，属既有问题，待有 iOS 环境时复核。
+- 共 38 项：`ChinQuestionBankTests` 13 项全通过（新增 112 题后仍全绿）、`ChinLearningBridgesTests` 3 项全通过。
+- `ChinLearningCoreTests` 仍是既有的 2 个持久化用例失败（共 12 条断言失败），属 `swift test`（macOS 目标）下的老问题：`testCompletedTaskAndPortfolioSurviveRepositoryReload`、`testNewMistakeRecordPersistsQuestionMetadataAndSurvivesReload`。不要顺手修，等有 iOS 环境时单独复核。
+- 覆盖权重题量、题干唯一、选项去重、知识点-学段覆盖、来源诚信标注、能力映射有效性、错题元数据落库重载、旧快照（缺 `completedTaskKeys`/题目元数据）解码、方法卡关联、成长报告、跨周计划、任务完成日期语义、错题反查学习路径、能力语义色映射。
 
 Catalyst 编译已通过：
 
@@ -113,6 +111,8 @@ xcodegen generate
 ```
 
 当前机器没有可用的 iOS Simulator runtime，因此尚未完成真实 iPhone/iPad 界面验证；Catalyst 构建只能证明 SwiftUI 源码和链接通过，不能替代触控设备验收。
+
+2026-09-23 结构改造后需要重点验收的交互：连续刷题会话（上一题/下一题/小结）、错题「回到知识点重练」、成长报告「去练今天的」、Tab 切换后的导航栈、深色模式下的米纸/墨色对比度。
 
 ## 剩余任务（按优先级）
 
@@ -164,13 +164,39 @@ xcodegen generate
 4. 每个新增行为遵循 TDD：先写失败测试，再写最小实现，再跑完整测试。
 5. 完成后重新运行 Catalyst 构建；如果仍无 iOS runtime，明确记录“未完成真实设备验收”。
 
+## 目录结构（2026-09-23 起对齐 ChinApex）
+
+```
+ChinTopApp/
+  App/        ChinTopApp.swift（@main + 启动广告页 RootView）、ChinTabView.swift（四个 Tab）、ChinAppearanceManager.swift
+  Core/       Models/（能力、方法卡、每日任务、作品、错题、快照、报告、周计划、ChinPractice）
+              Engine/（题库、学习路径、学习仓储、学习状态 ChinLearningStore）
+              Renderer/（ChinDesignSystem 间距字阶、ChinPalette 国风语义色）
+  Features/   Home / Path / Practice / Capability / Toolbox / Report / Plan / Review / Treasure / Purchase / Family
+  Shared/     ChinComponents（标签/区块头/统计块/入口卡/宫格/进度头）、ChinEmptyState、ChinLegal
+```
+
+- SwiftPM 目标只编 `ChinTopApp/Core`（macOS），所以 Core 里不能裸 `import UIKit`（`ChinPalette` 已用 `canImport` 分支处理）。
+- StoreKit 与付费墙放在 `Features/Purchase`，不进 Core。
+- 移动文件后必须重跑 `xcodegen generate`。
+
 ## 关键文件
 
-- 核心模型与业务逻辑：[ChinLearningCore.swift](ChinTopApp/Core/ChinLearningCore.swift)
-- 题库数据层（535 题 + 33 个知识点目录）：[ChinQuestionBank.swift](ChinTopApp/Core/ChinQuestionBank.swift)
-- 学习状态管理：[ChinLearningStore.swift](ChinTopApp/ChinLearningStore.swift)
-- 学习相关界面：[ChinLearningViews.swift](ChinTopApp/ChinLearningViews.swift)
-- 专题模块与练习界面：[ChinContent.swift](ChinTopApp/ChinContent.swift)
-- 应用导航：[ChinTopApp.swift](ChinTopApp/ChinTopApp.swift)
-- 付费流程：[ChinPurchaseManager.swift](ChinTopApp/ChinPurchaseManager.swift)、[ChinPaywallView.swift](ChinTopApp/ChinPaywallView.swift)
-- 核心测试：[ChinLearningCoreTests.swift](Tests/ChinLearningCoreTests.swift)、[ChinQuestionBankTests.swift](Tests/ChinQuestionBankTests.swift)
+- 学习阶段/能力/方法卡/任务：`ChinTopApp/Core/Models/`（ChinGradeLevel、ChinCapability、ChinMethodCard、ChinDailyTask）
+- 快照、错题、报告、周计划：`ChinTopApp/Core/Models/`（ChinLearningSnapshot、ChinMistakeRecord、ChinWeeklyPlan、ChinPortfolio）
+- 题库数据层（535 题 + 33 个知识点目录）：[ChinQuestionBank.swift](ChinTopApp/Core/Engine/ChinQuestionBank.swift)
+- 学习持久化：[ChinLearningRepository.swift](ChinTopApp/Core/Engine/ChinLearningRepository.swift)
+- 学习路径：[ChinLearningPath.swift](ChinTopApp/Core/Engine/ChinLearningPath.swift)
+- 学习状态管理：[ChinLearningStore.swift](ChinTopApp/Core/Engine/ChinLearningStore.swift)
+- 首页：[ChinHomeView.swift](ChinTopApp/Features/Home/ChinHomeView.swift)
+- 学习路径与知识点练习：`ChinTopApp/Features/Path/`
+- 专题、题库筛选与连续刷题：`ChinTopApp/Features/Practice/`（ChinPracticeSessionView、ChinQuestionCard）
+- 能力地图与方法工具箱：`ChinTopApp/Features/Capability/`、`ChinTopApp/Features/Toolbox/`
+- 成长报告 / 周计划与今日任务：`ChinTopApp/Features/Report/`、`ChinTopApp/Features/Plan/`
+- 错题复盘与作品库：`ChinTopApp/Features/Review/`
+- 宝藏页（学习记录、专题、外观、关于）：[ChinFeatureView.swift](ChinTopApp/Features/Treasure/ChinFeatureView.swift)
+- 语义配色与通用组件：[ChinPalette.swift](ChinTopApp/Core/Renderer/ChinPalette.swift)、[ChinComponents.swift](ChinTopApp/Shared/ChinComponents.swift)
+- 应用导航：[ChinTopApp.swift](ChinTopApp/App/ChinTopApp.swift)、[ChinTabView.swift](ChinTopApp/App/ChinTabView.swift)
+- 付费流程：[ChinPurchaseManager.swift](ChinTopApp/Features/Purchase/ChinPurchaseManager.swift)、[ChinPaywallView.swift](ChinTopApp/Features/Purchase/ChinPaywallView.swift)
+- 法务链接：[ChinLegal.swift](ChinTopApp/Shared/ChinLegal.swift)
+- 核心测试：[ChinLearningCoreTests.swift](Tests/ChinLearningCoreTests.swift)、[ChinQuestionBankTests.swift](Tests/ChinQuestionBankTests.swift)、[ChinLearningBridgesTests.swift](Tests/ChinLearningBridgesTests.swift)

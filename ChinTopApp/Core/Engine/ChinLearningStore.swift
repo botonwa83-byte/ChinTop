@@ -79,6 +79,19 @@ final class ChinLearningStore: ObservableObject {
         sync()
     }
 
+    // MARK: - 任务与路径查询
+
+    /// 某天是否完成过这个任务（带日期，和《本周计划》同源）。
+    /// 注意：不能用 `completedTaskIDs` 判断「今天」，那是跨天的历史清单。
+    func isTaskCompleted(_ taskID: String, on date: Date = .now) -> Bool {
+        snapshot.isTaskCompleted(taskID, on: date)
+    }
+
+    /// 知识点在学习路径上的那一步，用于错题「回到这个知识点重练」。
+    func pathStep(knowledgePointID: String, grade: ChinGradeLevel) -> ChinPathStep? {
+        ChinLearningPath.step(knowledgePointID: knowledgePointID, grade: grade)
+    }
+
     func capabilityActivityCount(_ capabilityID: String) -> Int {
         snapshot.portfolio.filter { $0.capabilityID == capabilityID }.count
     }

@@ -4,6 +4,26 @@ public enum ChinQuestionImportance: String, Codable, CaseIterable, Hashable { ca
 public enum ChinQuestionDifficulty: String, Codable, CaseIterable, Hashable { case foundation, developing, challenge }
 public enum ChinQuestionSourceKind: String, Codable, CaseIterable, Hashable { case localCurated, pendingVerification }
 
+public extension ChinQuestionDifficulty {
+    /// 学生侧叫法：基础 → 提高 → 挑战。
+    var title: String {
+        switch self {
+        case .foundation: return "基础"
+        case .developing: return "提高"
+        case .challenge: return "挑战"
+        }
+    }
+
+    /// 排序序号，用于「基础 → 提高 → 挑战」递进排列。
+    var sortRank: Int {
+        switch self {
+        case .foundation: return 0
+        case .developing: return 1
+        case .challenge: return 2
+        }
+    }
+}
+
 public struct ChinKnowledgePoint: Codable, Hashable, Identifiable {
     public let id: String; public let moduleID: String; public let title: String; public let grades: Set<ChinGradeLevel>; public let importance: ChinQuestionImportance
     public init(id: String, moduleID: String, title: String, grades: Set<ChinGradeLevel>, importance: ChinQuestionImportance) { self.id=id; self.moduleID=moduleID; self.title=title; self.grades=grades; self.importance=importance }

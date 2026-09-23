@@ -43,8 +43,8 @@ git push
 
 ## App 内对应位置
 
-- `ChinTopApp/ChinLegal.swift` → `ChinLegal.termsURL / privacyURL / supportURL`
-- 付费墙底部（`ChinPaywallView`）与「功能」页「关于与协议」（`ChinAppearance.swift`）共用 `ChinLegalLinksView`
+- `ChinTopApp/Shared/ChinLegal.swift` → `ChinLegal.termsURL / privacyURL / supportURL`
+- 付费墙底部（`Features/Purchase/ChinPaywallView.swift`）与「功能」页「关于与协议」（`Features/Treasure/ChinFeatureView.swift`）共用 `ChinLegalLinksView`
 
 > 改仓库名或账号后，必须同步改 `ChinLegal.swift` 里的三个 URL，否则 ASC 审核会打不开链接。
 

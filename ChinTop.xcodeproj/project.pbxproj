@@ -7,65 +7,208 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		064EFAB517F4F1FBC1BDB814 /* ChinLearningViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5AA6529FAD1805D3B4BBCE5 /* ChinLearningViews.swift */; };
-		094DA08DB1B27C456DC9073E /* ChinLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37862AC0ACB9806893DB4537 /* ChinLearningStore.swift */; };
-		0D17691D0B6A0AB5F3743729 /* ChinLearningCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 788D21238E6417CF09918C13 /* ChinLearningCore.swift */; };
-		0DD849D81351CA8A35C05346 /* ChinPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F67ADC639FED6AEB00C2F4E /* ChinPaywallView.swift */; };
-		64DA23DDDF3146AA806EFBDC /* ChinFamilyAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE84974D584F4817A587A7CF /* ChinFamilyAdView.swift */; };
+		00EB48F238F33CA0A5A5A957 /* ChinWeeklyPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2415CA46861F05494A604D10 /* ChinWeeklyPlan.swift */; };
+		01146173D1BA5C53AC92C9B0 /* ChinCapability.swift in Sources */ = {isa = PBXBuildFile; fileRef = C665468B126446D2EB273A10 /* ChinCapability.swift */; };
+		025FC9A2922A49BE3D5E82CA /* ChinLearningSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD2FE31A941F8F33C53F156 /* ChinLearningSnapshot.swift */; };
+		03F5EB373F4BE39F3638EA59 /* ChinComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B0AD4F093703F806ABDDDDE /* ChinComponents.swift */; };
+		0877991A828F97156BDC930C /* ChinTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BCFCD3CD34990502AD96CA /* ChinTaskView.swift */; };
 		1132639EC81775EE0ABD65D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BD546BD38DA581DA0CB13C57 /* Assets.xcassets */; };
-		1EB81653CE3F66A77419F89D /* ChinPurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E05A1059FC2CD1C2E25DB21 /* ChinPurchaseManager.swift */; };
-		2B77BBCDC67144CCEA73C000 /* ChinLearningCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 788D21238E6417CF09918C13 /* ChinLearningCore.swift */; };
+		127FCB97AE489BA077F50B10 /* ChinPurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690F8FAD3B47E2E52A0AD29F /* ChinPurchaseManager.swift */; };
+		1565885468CABF1D8ACAF476 /* ChinTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CC88351E8674E55F18159F4 /* ChinTabView.swift */; };
+		1735053B40A46E77EBFC1308 /* ChinWeeklyPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7941678E1E22C8B098E98B /* ChinWeeklyPlanView.swift */; };
+		1980B65AC4B081A1148AECA8 /* ChinDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F047C5EAFA576EC66612C6F4 /* ChinDesignSystem.swift */; };
+		1A20BDC9C603280B535E9546 /* ChinKnowledgePointPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A036FA227F86F8DDADB831 /* ChinKnowledgePointPracticeView.swift */; };
+		237E3281174760D371C8EA59 /* ChinLearningRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F27908FF607262DAEE89C3 /* ChinLearningRepository.swift */; };
+		252AD90CDFA2AAF5AD4DD6D8 /* ChinPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC480D559A45D193ADDF559F /* ChinPaywallView.swift */; };
+		28C780D9D18E94C744F2C62A /* ChinLegal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354F7B3BCC1AC4676F9AD23B /* ChinLegal.swift */; };
+		2B01D94324F3939567A1F7D2 /* ChinLearningSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD2FE31A941F8F33C53F156 /* ChinLearningSnapshot.swift */; };
+		2B8B1BED81EA3347E26495AF /* ChinModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039744ECAD99D570044A48AA /* ChinModule.swift */; };
 		3214309E4B6BA3B218D53EFC /* ChinLearningPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D272400CF8BD75551420D7EC /* ChinLearningPathTests.swift */; };
-		326EAD36A2C991A38EE4D227 /* ChinQuestionBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = A540181B076519782E72681E /* ChinQuestionBank.swift */; };
-		3E843B82E479ED378539F668 /* ChinLearningPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EC3A0B19D1BAAE29A801C88 /* ChinLearningPath.swift */; };
-		47C5CA0ADEAB3F1F988C491C /* ChinQuestionBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = A540181B076519782E72681E /* ChinQuestionBank.swift */; };
-		6571F6E19D00C32C202C2379 /* ChinTopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4256F5195BDED6C499DAA18A /* ChinTopApp.swift */; };
-		705C131EF0D93CB7FD7B0E61 /* ChinLegal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DC99160F9A45A359E809724 /* ChinLegal.swift */; };
-		7A5E9E39248D949FCB6EF4B4 /* ChinAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C75DBB5A6AC6B4537197335 /* ChinAppearance.swift */; };
-		87958A11BD063AE19B0F8AF4 /* ChinDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF67E032497FC35F381710D7 /* ChinDesignSystem.swift */; };
+		32785166A720BBF2BF6D5C38 /* ChinPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEF69122746C340A5B25700 /* ChinPractice.swift */; };
+		445C7183FDAE90595E26D69D /* ChinWeeklyPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2415CA46861F05494A604D10 /* ChinWeeklyPlan.swift */; };
+		4F6567DEBD389548D5F9E2E3 /* ChinCapability.swift in Sources */ = {isa = PBXBuildFile; fileRef = C665468B126446D2EB273A10 /* ChinCapability.swift */; };
+		51123B69A68D3E51151EFF98 /* ChinPracticeHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63819869D9B4C38555FD648C /* ChinPracticeHubView.swift */; };
+		52118B42805F15C0E2821E5B /* ChinQuestionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC9F01341B6EF25D21BE8E2 /* ChinQuestionCard.swift */; };
+		54AA19DF29B4B5BF09EB6060 /* ChinPracticeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF706B9134595EB4A85C6C56 /* ChinPracticeListView.swift */; };
+		5EB170508911C8D5B2E72CAB /* ChinGradeLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E957FF8ED4E5A63711E45A4 /* ChinGradeLevel.swift */; };
+		5FFA2BC2C51F0AA5F85742B4 /* ChinLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB75E7B7A0F4EE2C3D8EFA1 /* ChinLearningStore.swift */; };
+		6091E6E4688B467ED4AE2D9F /* ChinQuestionBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241C39FD5835B7E8460FDF11 /* ChinQuestionBank.swift */; };
+		66434AB37CD7DA4BDE820881 /* ChinDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F047C5EAFA576EC66612C6F4 /* ChinDesignSystem.swift */; };
+		6687A65CB522DB0147355283 /* ChinPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEF69122746C340A5B25700 /* ChinPractice.swift */; };
+		6687D88A4CAE1ACA3DD4300B /* ChinLearningRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F27908FF607262DAEE89C3 /* ChinLearningRepository.swift */; };
+		684708C0505FA694CB62D15B /* ChinLearningReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5EA01724E9141D0592D962 /* ChinLearningReportView.swift */; };
+		6E172C7A4AEA99B77A90D16C /* ChinLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB75E7B7A0F4EE2C3D8EFA1 /* ChinLearningStore.swift */; };
+		7AFC6859C7708BDEB73033B6 /* ChinMistakeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09363B4323D14B689FD328B8 /* ChinMistakeRecord.swift */; };
+		82A3AC5CCA549BF6AD35FA8F /* ChinPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F657E5D31EB5956A6839C27 /* ChinPalette.swift */; };
+		83A7955D6E1470F0BB72E5FA /* ChinCapabilityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DB5AA2EA33065B4A0442B1 /* ChinCapabilityViews.swift */; };
+		85C564A59342CDD39F327B3A /* ChinLearningPathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F6527B4FD204AA74ECF424 /* ChinLearningPathView.swift */; };
+		8CC6F095439FBF009479A136 /* ChinGradeLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E957FF8ED4E5A63711E45A4 /* ChinGradeLevel.swift */; };
 		8D50FA61CD2B1883BF83E5A9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */; };
-		909B713BCEBCA805FE36A77E /* ChinLearningPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EC3A0B19D1BAAE29A801C88 /* ChinLearningPath.swift */; };
-		92F7E6637670DDA14DF18829 /* ChinContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D541EF6569FEA5135132585 /* ChinContent.swift */; };
+		980AE38847D2615AE81810A3 /* ChinFamilyAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07C828F1C3E94195B102624D /* ChinFamilyAdView.swift */; };
+		9836E8C5AFB5A9ABC2D31BED /* ChinModuleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9F49E92E1AE927E5EF3478 /* ChinModuleView.swift */; };
 		9F1F5257BD2F8F93E6C4E20D /* ChinQuestionBankTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277ADCE0ADBF2EE7D7176BF7 /* ChinQuestionBankTests.swift */; };
-		D4384AE72DAFCC4C7387F58B /* ChinPromoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3CA4764969356D5396664C6 /* ChinPromoView.swift */; };
-		F320499AC98E2005FD30D448 /* ChinLearningPathViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996A98B5795D40EF1527F9EB /* ChinLearningPathViews.swift */; };
+		9FDD37E3F77828B71E712264 /* ChinPortfolio.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4267CB99238C5B39E5CF73 /* ChinPortfolio.swift */; };
+		A823EA5E85A069FD7F348391 /* ChinHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF42451A5ACFFD937BCCB16 /* ChinHomeView.swift */; };
+		A95AC4AFB0EBAB4CCBAF8B98 /* ChinMistakeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09363B4323D14B689FD328B8 /* ChinMistakeRecord.swift */; };
+		AA0F6FF8FCC02FC687901080 /* ChinPortfolioViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A44323EFD9D9B901DDCA6E2F /* ChinPortfolioViews.swift */; };
+		AFB14FDFCF736DE602563938 /* ChinMethodCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968B02EB7FC091B6DC077FC6 /* ChinMethodCard.swift */; };
+		AFE6253A52643CD1597D9820 /* ChinMethodCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968B02EB7FC091B6DC077FC6 /* ChinMethodCard.swift */; };
+		B552EDB1BD1199DA29F395AB /* ChinDailyTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E5AB52DFD0147057407AF /* ChinDailyTask.swift */; };
+		B9C4F0FDF8175A71AC076951 /* ChinEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9321597A8E2590520D60D5CF /* ChinEmptyState.swift */; };
+		BAF123E26026AAA847BBF0DC /* ChinLearningPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99804AB169B943995BCBF355 /* ChinLearningPath.swift */; };
+		CB0C2E8458A175B2F1636E63 /* ChinAppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB68ADDBA62B9ED59B4E4F42 /* ChinAppearanceManager.swift */; };
+		CB6A30D5DE8AA0E873B8069B /* ChinPromoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903CDF67D239C137870BA872 /* ChinPromoView.swift */; };
+		CD7E06BE3969A7E200C3DBC3 /* ChinReviewViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFF99FCE6BB1502D3AC528E /* ChinReviewViews.swift */; };
+		D708BD94CAF9342365D3CE8F /* ChinFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8690068D0FB60CD30D1105AF /* ChinFeatureView.swift */; };
+		D8A2954078C1A74FC184AAED /* ChinTopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F5D52260185939F43F4F9F5 /* ChinTopApp.swift */; };
+		D993A7380928E009F9A7E2F4 /* ChinToolboxViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023A1A1611EAF275D7910123 /* ChinToolboxViews.swift */; };
+		ECF2F7BBD18F963788CFC4D2 /* ChinDailyTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E5AB52DFD0147057407AF /* ChinDailyTask.swift */; };
+		EE484BDC0248335197D5BECA /* ChinLearningBridgesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8F5C7118770F0C4709A8EF /* ChinLearningBridgesTests.swift */; };
+		F1372F83F6B17B5619108DC4 /* ChinPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F657E5D31EB5956A6839C27 /* ChinPalette.swift */; };
 		F536B11CB9BBACDAE0DB78F9 /* ChinLearningCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0694E99EEBA7400972CA97B1 /* ChinLearningCoreTests.swift */; };
+		F5BC90CC0B12814973064281 /* ChinLearningPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99804AB169B943995BCBF355 /* ChinLearningPath.swift */; };
+		FBDCDE961078057713C4B76C /* ChinPortfolio.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4267CB99238C5B39E5CF73 /* ChinPortfolio.swift */; };
+		FC0A5ABD5E718FCC1BD38C0A /* ChinPracticeSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91655C0CD84CD9CC64147BA /* ChinPracticeSessionView.swift */; };
+		FDE72198BEB310D13532A51B /* ChinQuestionBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241C39FD5835B7E8460FDF11 /* ChinQuestionBank.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		023A1A1611EAF275D7910123 /* ChinToolboxViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinToolboxViews.swift; sourceTree = "<group>"; };
+		039744ECAD99D570044A48AA /* ChinModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinModule.swift; sourceTree = "<group>"; };
 		0694E99EEBA7400972CA97B1 /* ChinLearningCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningCoreTests.swift; sourceTree = "<group>"; };
-		0C75DBB5A6AC6B4537197335 /* ChinAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinAppearance.swift; sourceTree = "<group>"; };
-		0F67ADC639FED6AEB00C2F4E /* ChinPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPaywallView.swift; sourceTree = "<group>"; };
-		BE84974D584F4817A587A7CF /* ChinFamilyAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinFamilyAdView.swift; sourceTree = "<group>"; };
-		1D541EF6569FEA5135132585 /* ChinContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinContent.swift; sourceTree = "<group>"; };
+		07C828F1C3E94195B102624D /* ChinFamilyAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinFamilyAdView.swift; sourceTree = "<group>"; };
+		09363B4323D14B689FD328B8 /* ChinMistakeRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinMistakeRecord.swift; sourceTree = "<group>"; };
+		1DFF99FCE6BB1502D3AC528E /* ChinReviewViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinReviewViews.swift; sourceTree = "<group>"; };
+		2415CA46861F05494A604D10 /* ChinWeeklyPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinWeeklyPlan.swift; sourceTree = "<group>"; };
+		241C39FD5835B7E8460FDF11 /* ChinQuestionBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinQuestionBank.swift; sourceTree = "<group>"; };
+		24BCFCD3CD34990502AD96CA /* ChinTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinTaskView.swift; sourceTree = "<group>"; };
 		277ADCE0ADBF2EE7D7176BF7 /* ChinQuestionBankTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinQuestionBankTests.swift; sourceTree = "<group>"; };
-		37862AC0ACB9806893DB4537 /* ChinLearningStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningStore.swift; sourceTree = "<group>"; };
-		4256F5195BDED6C499DAA18A /* ChinTopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinTopApp.swift; sourceTree = "<group>"; };
-		5B79B027ACA79DD3367E57D3 /* ChinTopTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChinTopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		5DC99160F9A45A359E809724 /* ChinLegal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLegal.swift; sourceTree = "<group>"; };
-		5E05A1059FC2CD1C2E25DB21 /* ChinPurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPurchaseManager.swift; sourceTree = "<group>"; };
-		788D21238E6417CF09918C13 /* ChinLearningCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningCore.swift; sourceTree = "<group>"; };
-		8EC3A0B19D1BAAE29A801C88 /* ChinLearningPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPath.swift; sourceTree = "<group>"; };
-		996A98B5795D40EF1527F9EB /* ChinLearningPathViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPathViews.swift; sourceTree = "<group>"; };
-		A540181B076519782E72681E /* ChinQuestionBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinQuestionBank.swift; sourceTree = "<group>"; };
-		B5AA6529FAD1805D3B4BBCE5 /* ChinLearningViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningViews.swift; sourceTree = "<group>"; };
-		BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		354F7B3BCC1AC4676F9AD23B /* ChinLegal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLegal.swift; sourceTree = "<group>"; };
+		4B5EA01724E9141D0592D962 /* ChinLearningReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningReportView.swift; sourceTree = "<group>"; };
+		5B0AD4F093703F806ABDDDDE /* ChinComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinComponents.swift; sourceTree = "<group>"; };
+		5B79B027ACA79DD3367E57D3 /* ChinTopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChinTopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E957FF8ED4E5A63711E45A4 /* ChinGradeLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinGradeLevel.swift; sourceTree = "<group>"; };
+		5F657E5D31EB5956A6839C27 /* ChinPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPalette.swift; sourceTree = "<group>"; };
+		63819869D9B4C38555FD648C /* ChinPracticeHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPracticeHubView.swift; sourceTree = "<group>"; };
+		690F8FAD3B47E2E52A0AD29F /* ChinPurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPurchaseManager.swift; sourceTree = "<group>"; };
+		7F5D52260185939F43F4F9F5 /* ChinTopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinTopApp.swift; sourceTree = "<group>"; };
+		85DB5AA2EA33065B4A0442B1 /* ChinCapabilityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinCapabilityViews.swift; sourceTree = "<group>"; };
+		8690068D0FB60CD30D1105AF /* ChinFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinFeatureView.swift; sourceTree = "<group>"; };
+		8CC88351E8674E55F18159F4 /* ChinTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinTabView.swift; sourceTree = "<group>"; };
+		8D9F49E92E1AE927E5EF3478 /* ChinModuleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinModuleView.swift; sourceTree = "<group>"; };
+		8FB75E7B7A0F4EE2C3D8EFA1 /* ChinLearningStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningStore.swift; sourceTree = "<group>"; };
+		903CDF67D239C137870BA872 /* ChinPromoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPromoView.swift; sourceTree = "<group>"; };
+		929E5AB52DFD0147057407AF /* ChinDailyTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinDailyTask.swift; sourceTree = "<group>"; };
+		9321597A8E2590520D60D5CF /* ChinEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinEmptyState.swift; sourceTree = "<group>"; };
+		968B02EB7FC091B6DC077FC6 /* ChinMethodCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinMethodCard.swift; sourceTree = "<group>"; };
+		97F27908FF607262DAEE89C3 /* ChinLearningRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningRepository.swift; sourceTree = "<group>"; };
+		99804AB169B943995BCBF355 /* ChinLearningPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPath.swift; sourceTree = "<group>"; };
+		9EEF69122746C340A5B25700 /* ChinPractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPractice.swift; sourceTree = "<group>"; };
+		A44323EFD9D9B901DDCA6E2F /* ChinPortfolioViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPortfolioViews.swift; sourceTree = "<group>"; };
+		A5F6527B4FD204AA74ECF424 /* ChinLearningPathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPathView.swift; sourceTree = "<group>"; };
+		A91655C0CD84CD9CC64147BA /* ChinPracticeSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPracticeSessionView.swift; sourceTree = "<group>"; };
+		B6A036FA227F86F8DDADB831 /* ChinKnowledgePointPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinKnowledgePointPracticeView.swift; sourceTree = "<group>"; };
+		BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BB68ADDBA62B9ED59B4E4F42 /* ChinAppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinAppearanceManager.swift; sourceTree = "<group>"; };
 		BD546BD38DA581DA0CB13C57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C665468B126446D2EB273A10 /* ChinCapability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinCapability.swift; sourceTree = "<group>"; };
+		CC480D559A45D193ADDF559F /* ChinPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPaywallView.swift; sourceTree = "<group>"; };
+		CD8F5C7118770F0C4709A8EF /* ChinLearningBridgesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningBridgesTests.swift; sourceTree = "<group>"; };
 		D272400CF8BD75551420D7EC /* ChinLearningPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPathTests.swift; sourceTree = "<group>"; };
-		D3CA4764969356D5396664C6 /* ChinPromoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPromoView.swift; sourceTree = "<group>"; };
-		EF67E032497FC35F381710D7 /* ChinDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinDesignSystem.swift; sourceTree = "<group>"; };
-		FDF959C5695D1C36D36A61C8 /* ChinTop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChinTop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF706B9134595EB4A85C6C56 /* ChinPracticeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPracticeListView.swift; sourceTree = "<group>"; };
+		EFC9F01341B6EF25D21BE8E2 /* ChinQuestionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinQuestionCard.swift; sourceTree = "<group>"; };
+		F047C5EAFA576EC66612C6F4 /* ChinDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinDesignSystem.swift; sourceTree = "<group>"; };
+		FBF42451A5ACFFD937BCCB16 /* ChinHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinHomeView.swift; sourceTree = "<group>"; };
+		FDF959C5695D1C36D36A61C8 /* ChinTop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChinTop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF4267CB99238C5B39E5CF73 /* ChinPortfolio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPortfolio.swift; sourceTree = "<group>"; };
+		FF7941678E1E22C8B098E98B /* ChinWeeklyPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinWeeklyPlanView.swift; sourceTree = "<group>"; };
+		FFD2FE31A941F8F33C53F156 /* ChinLearningSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningSnapshot.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		04BF08880557652BF8E4D5DE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BB68ADDBA62B9ED59B4E4F42 /* ChinAppearanceManager.swift */,
+				8CC88351E8674E55F18159F4 /* ChinTabView.swift */,
+				7F5D52260185939F43F4F9F5 /* ChinTopApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 		21D0C2734BF383277F6A0930 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				CD8F5C7118770F0C4709A8EF /* ChinLearningBridgesTests.swift */,
 				0694E99EEBA7400972CA97B1 /* ChinLearningCoreTests.swift */,
 				D272400CF8BD75551420D7EC /* ChinLearningPathTests.swift */,
 				277ADCE0ADBF2EE7D7176BF7 /* ChinQuestionBankTests.swift */,
 			);
 			path = Tests;
+			sourceTree = "<group>";
+		};
+		23E60D8A44AEFDEE335CF62E /* Report */ = {
+			isa = PBXGroup;
+			children = (
+				4B5EA01724E9141D0592D962 /* ChinLearningReportView.swift */,
+			);
+			path = Report;
+			sourceTree = "<group>";
+		};
+		252E28D2C2C47625C69F3B5F /* Toolbox */ = {
+			isa = PBXGroup;
+			children = (
+				023A1A1611EAF275D7910123 /* ChinToolboxViews.swift */,
+			);
+			path = Toolbox;
+			sourceTree = "<group>";
+		};
+		273150E8F3C115CA245E41FA /* Renderer */ = {
+			isa = PBXGroup;
+			children = (
+				F047C5EAFA576EC66612C6F4 /* ChinDesignSystem.swift */,
+				5F657E5D31EB5956A6839C27 /* ChinPalette.swift */,
+			);
+			path = Renderer;
+			sourceTree = "<group>";
+		};
+		4F55FDA195AB256E11E2347D /* Path */ = {
+			isa = PBXGroup;
+			children = (
+				B6A036FA227F86F8DDADB831 /* ChinKnowledgePointPracticeView.swift */,
+				A5F6527B4FD204AA74ECF424 /* ChinLearningPathView.swift */,
+			);
+			path = Path;
+			sourceTree = "<group>";
+		};
+		64165E0F11987EEFECED8150 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				FBF42451A5ACFFD937BCCB16 /* ChinHomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		73310F98E10757AA295B8F75 /* Practice */ = {
+			isa = PBXGroup;
+			children = (
+				039744ECAD99D570044A48AA /* ChinModule.swift */,
+				8D9F49E92E1AE927E5EF3478 /* ChinModuleView.swift */,
+				63819869D9B4C38555FD648C /* ChinPracticeHubView.swift */,
+				EF706B9134595EB4A85C6C56 /* ChinPracticeListView.swift */,
+				A91655C0CD84CD9CC64147BA /* ChinPracticeSessionView.swift */,
+				EFC9F01341B6EF25D21BE8E2 /* ChinQuestionCard.swift */,
+			);
+			path = Practice;
+			sourceTree = "<group>";
+		};
+		749A79A6B470E507B618FB19 /* Purchase */ = {
+			isa = PBXGroup;
+			children = (
+				CC480D559A45D193ADDF559F /* ChinPaywallView.swift */,
+				690F8FAD3B47E2E52A0AD29F /* ChinPurchaseManager.swift */,
+			);
+			path = Purchase;
 			sourceTree = "<group>";
 		};
 		774AD14FF7CA513401BC6E92 /* Resources */ = {
@@ -77,35 +220,98 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		827FA44BB8C9E22F8964E242 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				5B0AD4F093703F806ABDDDDE /* ChinComponents.swift */,
+				9321597A8E2590520D60D5CF /* ChinEmptyState.swift */,
+				354F7B3BCC1AC4676F9AD23B /* ChinLegal.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		836C90193A9B80F2ADFC5CA9 /* ChinTopApp */ = {
 			isa = PBXGroup;
 			children = (
-				0C75DBB5A6AC6B4537197335 /* ChinAppearance.swift */,
-				1D541EF6569FEA5135132585 /* ChinContent.swift */,
-				EF67E032497FC35F381710D7 /* ChinDesignSystem.swift */,
-				996A98B5795D40EF1527F9EB /* ChinLearningPathViews.swift */,
-				37862AC0ACB9806893DB4537 /* ChinLearningStore.swift */,
-				B5AA6529FAD1805D3B4BBCE5 /* ChinLearningViews.swift */,
-				5DC99160F9A45A359E809724 /* ChinLegal.swift */,
-				0F67ADC639FED6AEB00C2F4E /* ChinPaywallView.swift */,
-				BE84974D584F4817A587A7CF /* ChinFamilyAdView.swift */,
-				D3CA4764969356D5396664C6 /* ChinPromoView.swift */,
-				5E05A1059FC2CD1C2E25DB21 /* ChinPurchaseManager.swift */,
-				4256F5195BDED6C499DAA18A /* ChinTopApp.swift */,
+				04BF08880557652BF8E4D5DE /* App */,
 				9A60AED04BA3DC4C9112D1C1 /* Core */,
+				85696E5D525B515D9D156396 /* Features */,
 				774AD14FF7CA513401BC6E92 /* Resources */,
+				827FA44BB8C9E22F8964E242 /* Shared */,
 			);
 			path = ChinTopApp;
+			sourceTree = "<group>";
+		};
+		85696E5D525B515D9D156396 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				B03610229CB4A4D0E16BEB38 /* Capability */,
+				985CA02AF00F42F26C887732 /* Family */,
+				64165E0F11987EEFECED8150 /* Home */,
+				4F55FDA195AB256E11E2347D /* Path */,
+				F6783EE0578969B6FBF164BA /* Plan */,
+				73310F98E10757AA295B8F75 /* Practice */,
+				749A79A6B470E507B618FB19 /* Purchase */,
+				23E60D8A44AEFDEE335CF62E /* Report */,
+				FEEFDD95A27E7B2384CC36CB /* Review */,
+				252E28D2C2C47625C69F3B5F /* Toolbox */,
+				E430503C77D3C25903653B0D /* Treasure */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		985CA02AF00F42F26C887732 /* Family */ = {
+			isa = PBXGroup;
+			children = (
+				07C828F1C3E94195B102624D /* ChinFamilyAdView.swift */,
+				903CDF67D239C137870BA872 /* ChinPromoView.swift */,
+			);
+			path = Family;
 			sourceTree = "<group>";
 		};
 		9A60AED04BA3DC4C9112D1C1 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				788D21238E6417CF09918C13 /* ChinLearningCore.swift */,
-				8EC3A0B19D1BAAE29A801C88 /* ChinLearningPath.swift */,
-				A540181B076519782E72681E /* ChinQuestionBank.swift */,
+				AB4DC4D7108D17E41CAF935E /* Engine */,
+				A4E9B9E79480027CC9AD6F9D /* Models */,
+				273150E8F3C115CA245E41FA /* Renderer */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		A4E9B9E79480027CC9AD6F9D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C665468B126446D2EB273A10 /* ChinCapability.swift */,
+				929E5AB52DFD0147057407AF /* ChinDailyTask.swift */,
+				5E957FF8ED4E5A63711E45A4 /* ChinGradeLevel.swift */,
+				FFD2FE31A941F8F33C53F156 /* ChinLearningSnapshot.swift */,
+				968B02EB7FC091B6DC077FC6 /* ChinMethodCard.swift */,
+				09363B4323D14B689FD328B8 /* ChinMistakeRecord.swift */,
+				FF4267CB99238C5B39E5CF73 /* ChinPortfolio.swift */,
+				9EEF69122746C340A5B25700 /* ChinPractice.swift */,
+				2415CA46861F05494A604D10 /* ChinWeeklyPlan.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AB4DC4D7108D17E41CAF935E /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				99804AB169B943995BCBF355 /* ChinLearningPath.swift */,
+				97F27908FF607262DAEE89C3 /* ChinLearningRepository.swift */,
+				8FB75E7B7A0F4EE2C3D8EFA1 /* ChinLearningStore.swift */,
+				241C39FD5835B7E8460FDF11 /* ChinQuestionBank.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		B03610229CB4A4D0E16BEB38 /* Capability */ = {
+			isa = PBXGroup;
+			children = (
+				85DB5AA2EA33065B4A0442B1 /* ChinCapabilityViews.swift */,
+			);
+			path = Capability;
 			sourceTree = "<group>";
 		};
 		BA95828914AD9E01C4ABC0D9 = {
@@ -124,6 +330,32 @@
 				5B79B027ACA79DD3367E57D3 /* ChinTopTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E430503C77D3C25903653B0D /* Treasure */ = {
+			isa = PBXGroup;
+			children = (
+				8690068D0FB60CD30D1105AF /* ChinFeatureView.swift */,
+			);
+			path = Treasure;
+			sourceTree = "<group>";
+		};
+		F6783EE0578969B6FBF164BA /* Plan */ = {
+			isa = PBXGroup;
+			children = (
+				24BCFCD3CD34990502AD96CA /* ChinTaskView.swift */,
+				FF7941678E1E22C8B098E98B /* ChinWeeklyPlanView.swift */,
+			);
+			path = Plan;
+			sourceTree = "<group>";
+		};
+		FEEFDD95A27E7B2384CC36CB /* Review */ = {
+			isa = PBXGroup;
+			children = (
+				A44323EFD9D9B901DDCA6E2F /* ChinPortfolioViews.swift */,
+				1DFF99FCE6BB1502D3AC528E /* ChinReviewViews.swift */,
+			);
+			path = Review;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -171,7 +403,9 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = F0F75A9813E3D4C27CE98505 /* Build configuration list for PBXProject "ChinTop" */;
 			developmentRegion = en;
@@ -210,21 +444,48 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7A5E9E39248D949FCB6EF4B4 /* ChinAppearance.swift in Sources */,
-				92F7E6637670DDA14DF18829 /* ChinContent.swift in Sources */,
-				87958A11BD063AE19B0F8AF4 /* ChinDesignSystem.swift in Sources */,
-				0D17691D0B6A0AB5F3743729 /* ChinLearningCore.swift in Sources */,
-				3E843B82E479ED378539F668 /* ChinLearningPath.swift in Sources */,
-				F320499AC98E2005FD30D448 /* ChinLearningPathViews.swift in Sources */,
-				094DA08DB1B27C456DC9073E /* ChinLearningStore.swift in Sources */,
-				064EFAB517F4F1FBC1BDB814 /* ChinLearningViews.swift in Sources */,
-				705C131EF0D93CB7FD7B0E61 /* ChinLegal.swift in Sources */,
-				0DD849D81351CA8A35C05346 /* ChinPaywallView.swift in Sources */,
-				64DA23DDDF3146AA806EFBDC /* ChinFamilyAdView.swift in Sources */,
-				D4384AE72DAFCC4C7387F58B /* ChinPromoView.swift in Sources */,
-				1EB81653CE3F66A77419F89D /* ChinPurchaseManager.swift in Sources */,
-				326EAD36A2C991A38EE4D227 /* ChinQuestionBank.swift in Sources */,
-				6571F6E19D00C32C202C2379 /* ChinTopApp.swift in Sources */,
+				CB0C2E8458A175B2F1636E63 /* ChinAppearanceManager.swift in Sources */,
+				01146173D1BA5C53AC92C9B0 /* ChinCapability.swift in Sources */,
+				83A7955D6E1470F0BB72E5FA /* ChinCapabilityViews.swift in Sources */,
+				03F5EB373F4BE39F3638EA59 /* ChinComponents.swift in Sources */,
+				ECF2F7BBD18F963788CFC4D2 /* ChinDailyTask.swift in Sources */,
+				66434AB37CD7DA4BDE820881 /* ChinDesignSystem.swift in Sources */,
+				B9C4F0FDF8175A71AC076951 /* ChinEmptyState.swift in Sources */,
+				980AE38847D2615AE81810A3 /* ChinFamilyAdView.swift in Sources */,
+				D708BD94CAF9342365D3CE8F /* ChinFeatureView.swift in Sources */,
+				5EB170508911C8D5B2E72CAB /* ChinGradeLevel.swift in Sources */,
+				A823EA5E85A069FD7F348391 /* ChinHomeView.swift in Sources */,
+				1A20BDC9C603280B535E9546 /* ChinKnowledgePointPracticeView.swift in Sources */,
+				BAF123E26026AAA847BBF0DC /* ChinLearningPath.swift in Sources */,
+				85C564A59342CDD39F327B3A /* ChinLearningPathView.swift in Sources */,
+				684708C0505FA694CB62D15B /* ChinLearningReportView.swift in Sources */,
+				237E3281174760D371C8EA59 /* ChinLearningRepository.swift in Sources */,
+				2B01D94324F3939567A1F7D2 /* ChinLearningSnapshot.swift in Sources */,
+				6E172C7A4AEA99B77A90D16C /* ChinLearningStore.swift in Sources */,
+				28C780D9D18E94C744F2C62A /* ChinLegal.swift in Sources */,
+				AFE6253A52643CD1597D9820 /* ChinMethodCard.swift in Sources */,
+				A95AC4AFB0EBAB4CCBAF8B98 /* ChinMistakeRecord.swift in Sources */,
+				2B8B1BED81EA3347E26495AF /* ChinModule.swift in Sources */,
+				9836E8C5AFB5A9ABC2D31BED /* ChinModuleView.swift in Sources */,
+				F1372F83F6B17B5619108DC4 /* ChinPalette.swift in Sources */,
+				252AD90CDFA2AAF5AD4DD6D8 /* ChinPaywallView.swift in Sources */,
+				FBDCDE961078057713C4B76C /* ChinPortfolio.swift in Sources */,
+				AA0F6FF8FCC02FC687901080 /* ChinPortfolioViews.swift in Sources */,
+				6687A65CB522DB0147355283 /* ChinPractice.swift in Sources */,
+				51123B69A68D3E51151EFF98 /* ChinPracticeHubView.swift in Sources */,
+				54AA19DF29B4B5BF09EB6060 /* ChinPracticeListView.swift in Sources */,
+				FC0A5ABD5E718FCC1BD38C0A /* ChinPracticeSessionView.swift in Sources */,
+				CB6A30D5DE8AA0E873B8069B /* ChinPromoView.swift in Sources */,
+				127FCB97AE489BA077F50B10 /* ChinPurchaseManager.swift in Sources */,
+				6091E6E4688B467ED4AE2D9F /* ChinQuestionBank.swift in Sources */,
+				52118B42805F15C0E2821E5B /* ChinQuestionCard.swift in Sources */,
+				CD7E06BE3969A7E200C3DBC3 /* ChinReviewViews.swift in Sources */,
+				1565885468CABF1D8ACAF476 /* ChinTabView.swift in Sources */,
+				0877991A828F97156BDC930C /* ChinTaskView.swift in Sources */,
+				D993A7380928E009F9A7E2F4 /* ChinToolboxViews.swift in Sources */,
+				D8A2954078C1A74FC184AAED /* ChinTopApp.swift in Sources */,
+				00EB48F238F33CA0A5A5A957 /* ChinWeeklyPlan.swift in Sources */,
+				1735053B40A46E77EBFC1308 /* ChinWeeklyPlanView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -232,12 +493,25 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2B77BBCDC67144CCEA73C000 /* ChinLearningCore.swift in Sources */,
+				4F6567DEBD389548D5F9E2E3 /* ChinCapability.swift in Sources */,
+				B552EDB1BD1199DA29F395AB /* ChinDailyTask.swift in Sources */,
+				1980B65AC4B081A1148AECA8 /* ChinDesignSystem.swift in Sources */,
+				8CC6F095439FBF009479A136 /* ChinGradeLevel.swift in Sources */,
+				EE484BDC0248335197D5BECA /* ChinLearningBridgesTests.swift in Sources */,
 				F536B11CB9BBACDAE0DB78F9 /* ChinLearningCoreTests.swift in Sources */,
-				909B713BCEBCA805FE36A77E /* ChinLearningPath.swift in Sources */,
+				F5BC90CC0B12814973064281 /* ChinLearningPath.swift in Sources */,
 				3214309E4B6BA3B218D53EFC /* ChinLearningPathTests.swift in Sources */,
-				47C5CA0ADEAB3F1F988C491C /* ChinQuestionBank.swift in Sources */,
+				6687D88A4CAE1ACA3DD4300B /* ChinLearningRepository.swift in Sources */,
+				025FC9A2922A49BE3D5E82CA /* ChinLearningSnapshot.swift in Sources */,
+				5FFA2BC2C51F0AA5F85742B4 /* ChinLearningStore.swift in Sources */,
+				AFB14FDFCF736DE602563938 /* ChinMethodCard.swift in Sources */,
+				7AFC6859C7708BDEB73033B6 /* ChinMistakeRecord.swift in Sources */,
+				82A3AC5CCA549BF6AD35FA8F /* ChinPalette.swift in Sources */,
+				9FDD37E3F77828B71E712264 /* ChinPortfolio.swift in Sources */,
+				32785166A720BBF2BF6D5C38 /* ChinPractice.swift in Sources */,
+				FDE72198BEB310D13532A51B /* ChinQuestionBank.swift in Sources */,
 				9F1F5257BD2F8F93E6C4E20D /* ChinQuestionBankTests.swift in Sources */,
+				445C7183FDAE90595E26D69D /* ChinWeeklyPlan.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -249,13 +523,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.chintop.tests;
 				PRODUCT_NAME = ChinTopTests;
 				SDKROOT = iphoneos;
@@ -268,13 +540,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.chintop.tests;
 				PRODUCT_NAME = ChinTopTests;
 				SDKROOT = iphoneos;
@@ -287,7 +557,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = Z7F8BY55DS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ChinTop;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -295,12 +564,10 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.chintop.app;
 				PRODUCT_NAME = ChinTop;
 				SDKROOT = iphoneos;
@@ -348,7 +615,6 @@
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -371,7 +637,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -418,7 +683,6 @@
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -434,7 +698,6 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -447,7 +710,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = Z7F8BY55DS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ChinTop;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -455,12 +717,10 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.chintop.app;
 				PRODUCT_NAME = ChinTop;
 				SDKROOT = iphoneos;

@@ -20,7 +20,7 @@
 
 | 位置 | 值 | 状态 |
 |------|----|------|
-| `ChinTopApp/ChinPurchaseManager.swift` → `productID` | `com.chintop.app.full_unlock` | ✅ |
+| `ChinTopApp/Features/Purchase/ChinPurchaseManager.swift` → `productID` | `com.chintop.app.full_unlock` | ✅ |
 | `ChinTopApp.storekit` → `productID` | `com.chintop.app.full_unlock` | ✅ |
 | `project.yml` → `PRODUCT_BUNDLE_IDENTIFIER` | `com.chintop.app` | ✅ |
 | 产品 ID 前缀与 bundle id 一致 | `com.chintop.app.` | ✅ |

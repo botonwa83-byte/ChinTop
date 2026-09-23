@@ -25,18 +25,10 @@ public struct ChinPathStep: Identifiable, Hashable {
     public var questions: [ChinQuestion] {
         ChinQuestionBank
             .questions(moduleID: moduleID, grade: grade, knowledgePointID: knowledgePointID)
-            .sorted { difficultyRank($0.difficulty) < difficultyRank($1.difficulty) }
+            .sorted { $0.difficulty.sortRank < $1.difficulty.sortRank }
     }
 
     public var questionCount: Int { questions.count }
-
-    private func difficultyRank(_ d: ChinQuestionDifficulty) -> Int {
-        switch d {
-        case .foundation: return 0
-        case .developing: return 1
-        case .challenge: return 2
-        }
-    }
 }
 
 /// 学习阶段：把一条路径切成三关，让学生知道"我现在在第几关"。

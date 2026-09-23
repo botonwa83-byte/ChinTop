@@ -44,25 +44,9 @@ enum ChinFont {
 }
 
 extension Color {
-    /// 页面底色：浅灰（深色模式自动变深）
-    static var chinBackground: Color {
-        #if canImport(UIKit)
-        Color(uiColor: .systemGray6)
-        #else
-        Color(nsColor: .windowBackgroundColor)
-        #endif
-    }
-    /// 卡片底色（深色模式自动适配）
-    static var chinCard: Color {
-        #if canImport(UIKit)
-        Color(uiColor: .secondarySystemGroupedBackground)
-        #else
-        Color(nsColor: .controlBackgroundColor)
-        #endif
-    }
-    /// 主题渐变（任务英雄卡）
-    static let chinHeroStart = Color(red: 0.30, green: 0.42, blue: 0.93)
-    static let chinHeroEnd = Color(red: 0.58, green: 0.35, blue: 0.88)
+    /// 今日任务英雄卡的渐变：朱砂 → 檀紫，取自统一语义配色。
+    static let chinHeroStart = Color.chinCinnabar
+    static let chinHeroEnd = Color.chinViolet
 }
 
 extension View {

@@ -150,8 +150,9 @@ xcodegen generate
 
 6. **可访问性与设备适配**
    - VoiceOver 标签、动态字体、颜色对比度、深色模式。
-   - iPhone、iPad、Mac Catalyst 三种布局分别检查。
+   - iPhone、iPad、Mac Catalyst、iPhone Duo 折叠/展开四种状态分别检查。
    - 长文本编辑、键盘遮挡和返回导航需要实际操作验证。
+   - 不要在 `ScrollView` 的内容外层用 `GeometryReader` 包裹：会把内容高度压成可视区域高度，导致滚不到底。宽屏限宽用 `frame(maxWidth:)` 即可，测量宽度用 `background` + preference。
 
 7. **清理与文档**
    - 评估是否继续保留未使用的 `ChinPromoView`，不要在没有产品决定前重新接入启动流程。

@@ -63,9 +63,8 @@ extension View {
             .chinCardShadow()
     }
 
-    /// 宽屏可读宽度：iPad / Catalyst / 折叠屏展开态下限制最大宽度并居中；
-    /// 折叠屏合盖与普通 iPhone 保持原样。以实际容器宽度辅助判断，
-    /// 因为部分折叠屏展开后仍上报 .compact，仅靠 size class 会把内容拉得过长。
+    /// 宽屏可读宽度：宽度超过 maxWidth 时限制并居中，窄屏（含折叠屏合盖）自动无效。
+    /// 只约束宽度，不改高度提案，避免 ScrollView 内容无法滚到底部。
     func chinReadableWidth(_ maxWidth: CGFloat = 720) -> some View {
         modifier(ChinReadableWidthModifier(maxWidth: maxWidth))
     }
@@ -93,13 +92,9 @@ extension View {
 
 private struct ChinReadableWidthModifier: ViewModifier {
     let maxWidth: CGFloat
-    @Environment(\.horizontalSizeClass) private var sizeClass
     func body(content: Content) -> some View {
-        GeometryReader { proxy in
-            let isWide = sizeClass == .regular || proxy.size.width > maxWidth * 1.1
-            content
-                .frame(maxWidth: isWide ? maxWidth : .infinity)
-                .frame(maxWidth: .infinity)
-        }
+        content
+            .frame(maxWidth: maxWidth)
+            .frame(maxWidth: .infinity)
     }
 }

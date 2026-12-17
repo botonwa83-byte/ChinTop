@@ -86,7 +86,7 @@
 		354F7B3BCC1AC4676F9AD23B /* ChinLegal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLegal.swift; sourceTree = "<group>"; };
 		4B5EA01724E9141D0592D962 /* ChinLearningReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningReportView.swift; sourceTree = "<group>"; };
 		5B0AD4F093703F806ABDDDDE /* ChinComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinComponents.swift; sourceTree = "<group>"; };
-		5B79B027ACA79DD3367E57D3 /* ChinTopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChinTopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B79B027ACA79DD3367E57D3 /* ChinTopTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChinTopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E957FF8ED4E5A63711E45A4 /* ChinGradeLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinGradeLevel.swift; sourceTree = "<group>"; };
 		5F657E5D31EB5956A6839C27 /* ChinPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPalette.swift; sourceTree = "<group>"; };
 		63819869D9B4C38555FD648C /* ChinPracticeHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPracticeHubView.swift; sourceTree = "<group>"; };
@@ -108,7 +108,7 @@
 		A5F6527B4FD204AA74ECF424 /* ChinLearningPathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinLearningPathView.swift; sourceTree = "<group>"; };
 		A91655C0CD84CD9CC64147BA /* ChinPracticeSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinPracticeSessionView.swift; sourceTree = "<group>"; };
 		B6A036FA227F86F8DDADB831 /* ChinKnowledgePointPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinKnowledgePointPracticeView.swift; sourceTree = "<group>"; };
-		BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		BA89DA1AC7B7861765BEF2CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BB68ADDBA62B9ED59B4E4F42 /* ChinAppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinAppearanceManager.swift; sourceTree = "<group>"; };
 		BD546BD38DA581DA0CB13C57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C665468B126446D2EB273A10 /* ChinCapability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinCapability.swift; sourceTree = "<group>"; };
@@ -525,6 +525,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = Z7F8BY55DS;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -542,6 +543,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = Z7F8BY55DS;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

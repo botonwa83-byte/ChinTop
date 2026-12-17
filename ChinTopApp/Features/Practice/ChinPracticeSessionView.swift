@@ -169,6 +169,6 @@ struct ChinSessionSummaryView: View {
             }
         }
         .padding(ChinSpacing.xl)
-        .frame(maxWidth: 480)
+        .chinReadableWidth(480)
     }
 }

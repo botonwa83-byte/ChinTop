@@ -30,13 +30,13 @@ final class ChinQuestionBankTests: XCTestCase {
     }
 
     func testGradeTotalsMeetWeightModel() {
-        XCTAssertGreaterThanOrEqual(ChinQuestionBank.all.filter { $0.grade == .primary }.count, 198)
-        XCTAssertGreaterThanOrEqual(ChinQuestionBank.all.filter { $0.grade == .middle }.count, 220)
+        XCTAssertGreaterThanOrEqual(ChinQuestionBank.all.filter { $0.grade == .primary }.count, 360)
+        XCTAssertGreaterThanOrEqual(ChinQuestionBank.all.filter { $0.grade == .middle }.count, 375)
     }
 
     func testEntireBankIsUniqueAndInternallyConsistent() {
         let all = ChinQuestionBank.all
-        XCTAssertGreaterThanOrEqual(all.count, 420)
+        XCTAssertGreaterThanOrEqual(all.count, 735)
         XCTAssertEqual(Set(all.map(\.id)).count, all.count)
         XCTAssertTrue(all.allSatisfy { $0.answerIndex >= 0 && $0.answerIndex < $0.choices.count })
         XCTAssertTrue(all.allSatisfy { ChinQuestionBank.knowledgePoint(id: $0.knowledgePointID)?.moduleID == $0.moduleID })
@@ -113,6 +113,9 @@ final class ChinQuestionBankTests: XCTestCase {
 
     // 批次接线守门：曾出现 batch4/5/6 已定义却未并入 all，付费用户只能看到约六成题目
     func testAllBatchesAreWiredIntoBank() {
-        XCTAssertGreaterThanOrEqual(ChinQuestionBank.all.count, 420, "题库总量应覆盖五轮扩充后的 423 道")
+        XCTAssertGreaterThanOrEqual(ChinQuestionBank.all.count, 735, "题库总量应覆盖八轮扩充后的 735 道")
+        let challenge = ChinQuestionBank.all.filter { $0.id.hasPrefix("challenge-") }
+        XCTAssertEqual(challenge.count, 100, "第八轮 100 道挑战题必须全部并入题库")
+        XCTAssertTrue(challenge.allSatisfy { $0.difficulty == .challenge })
     }
 }

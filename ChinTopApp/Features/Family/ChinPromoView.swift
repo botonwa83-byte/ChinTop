@@ -25,9 +25,9 @@ struct ChinPromoView: View {
                     Text("学习闭环：学方法 → 做任务 → 写作品 → 看错因 → 再迁移").font(.caption).foregroundStyle(Color.chinCinnabar).multilineTextAlignment(.center).padding(.vertical, ChinSpacing.sm)
                     ChinFamilyAdSection(current: .chin, onDark: true)
                     ChinUnlockAskCard(price: priceLabel, onDark: true, onUnlock: { showPaywall = true }, onBrowse: { onEnter() })
-                    Text("ChinTop · 语文登顶  v1.0.0\n本地保存学习轨迹，数据只保留在本设备。").font(.caption).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.45)).padding(.vertical, ChinSpacing.xl)
+                    Text("ChinTop · 语文登顶  v1.1.0\n本地保存学习轨迹，数据只保留在本设备。").font(.caption).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.45)).padding(.vertical, ChinSpacing.xl)
                     Button(action: onEnter) { Label("开启语文登顶之旅", systemImage: "arrow.right").font(.headline).frame(maxWidth: .infinity).padding().background(Color.chinCinnabar, in: RoundedRectangle(cornerRadius: ChinRadius.panel)).foregroundStyle(.white) }.padding(.bottom, ChinSpacing.page)
-                }.padding(.horizontal, ChinSpacing.page).frame(maxWidth: 600)
+                }.padding(.horizontal, ChinSpacing.page).chinReadableWidth(600)
             }
             skipButton
         }

@@ -5,6 +5,7 @@ import SwiftUI
 struct ChinHomeView: View {
     @EnvironmentObject private var learning: ChinLearningStore
     @EnvironmentObject private var purchase: ChinPurchaseManager
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var showPaywall = false
 
     private var task: ChinDailyTask { learning.todayTask }
@@ -228,7 +229,7 @@ struct ChinHomeView: View {
     private var shortcutGrid: some View {
         VStack(alignment: .leading, spacing: ChinSpacing.md) {
             ChinSectionHeader(title: "继续今天的学习", systemImage: "bolt.fill", token: .cinnabar)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: ChinSpacing.md), GridItem(.flexible(), spacing: ChinSpacing.md)], spacing: ChinSpacing.md) {
+            LazyVGrid(columns: shortcutColumns, spacing: ChinSpacing.md) {
                 NavigationLink {
                     ChinWeeklyPlanView()
                 } label: {
@@ -278,5 +279,11 @@ struct ChinHomeView: View {
                 .buttonStyle(.plain)
             }
         }
+    }
+
+    /// 折叠屏合盖时保持两列，展开（regular）时改为四列，避免卡片被过度拉伸。
+    private var shortcutColumns: [GridItem] {
+        let count = sizeClass == .regular ? 4 : 2
+        return Array(repeating: GridItem(.flexible(), spacing: ChinSpacing.md), count: count)
     }
 }

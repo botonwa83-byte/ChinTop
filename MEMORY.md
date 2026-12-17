@@ -75,6 +75,7 @@
 - 权重模型：每个知识点在其覆盖学段内 core ≥ 4、supporting ≥ 3、extension ≥ 2（`ChinQuestionBank.targetCount(importance:)`），测试按权重断言，后续加题不受固定配额限制。
 - 填充批次：批 1 阅读+文言 29、批 2 古诗词+作文 24、批 3 综合 14；批 4 阅读+文言 48、批 5 古诗词+作文 48、批 6 综合 24。
 - 批 9（2026-09-14）按权重查缺补漏：小学 26、初中 38；批 10（2026-09-17）按知识点均衡扩容 +112（小学 58、初中 54）：两学段知识点各 +4、小学专属 +3、初中专属 +2，33 个知识点全部加厚。
+- 批 11（难度梯度补缺 +100）与批 12（2026-12-17 挑战题扩容 +100，小学 50 / 初中 50，全部 challenge）已并入；当前题库共 735 道（小学 360、初中 375）。
 - 加题硬约束（测试守护）：ID 唯一、题干唯一、选项互不相同、来源不含"真题/名校/官方题库/押题"。写新题前先跑一遍查重，名句型考点极易与旧题撞车。
 - 知识点目录 33 个细粒度知识点（含学段覆盖声明），是模块"覆盖知识点"与练习筛选器的唯一数据源；`ChinModule.points` 重复清单已移除。
 - 每题有稳定 ID（`primary-reading-01` 式）、知识点 ID、重要性、难度、来源（统一"本地精选练习 · 来源待核验"）。
@@ -185,7 +186,7 @@ ChinTopApp/
 
 - 学习阶段/能力/方法卡/任务：`ChinTopApp/Core/Models/`（ChinGradeLevel、ChinCapability、ChinMethodCard、ChinDailyTask）
 - 快照、错题、报告、周计划：`ChinTopApp/Core/Models/`（ChinLearningSnapshot、ChinMistakeRecord、ChinWeeklyPlan、ChinPortfolio）
-- 题库数据层（535 题 + 33 个知识点目录）：[ChinQuestionBank.swift](ChinTopApp/Core/Engine/ChinQuestionBank.swift)
+- 题库数据层（735 题 + 33 个知识点目录）：[ChinQuestionBank.swift](ChinTopApp/Core/Engine/ChinQuestionBank.swift)
 - 学习持久化：[ChinLearningRepository.swift](ChinTopApp/Core/Engine/ChinLearningRepository.swift)
 - 学习路径：[ChinLearningPath.swift](ChinTopApp/Core/Engine/ChinLearningPath.swift)
 - 学习状态管理：[ChinLearningStore.swift](ChinTopApp/Core/Engine/ChinLearningStore.swift)

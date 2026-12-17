@@ -33,13 +33,15 @@ public struct ChinQuestion: Codable, Hashable, Identifiable {
     public let id: String; public let moduleID: String; public let grade: ChinGradeLevel; public let knowledgePointID: String; public let importance: ChinQuestionImportance; public let difficulty: ChinQuestionDifficulty; public let prompt: String; public let choices: [String]; public let answerIndex: Int; public let explanation: String; public let source: String; public let sourceKind: ChinQuestionSourceKind
 }
 
-/// 题库数据层：知识点目录与人工编写题目（经七轮扩充至 635 道：小学 310、初中 325）。
+/// 题库数据层：知识点目录与人工编写题目（经八轮扩充至 735 道：小学 360、初中 375）。
 /// 第五轮为模块覆盖修正：补齐此前未覆盖的古诗词鉴赏模块（小学/初中共 8 个知识点），
 /// 并同步补齐现代文阅读、综合性学习、作文与文言文中题量最薄的知识点。
 /// 第六轮为按知识点均衡扩容：33 个知识点按覆盖学段整体加厚（两学段知识点各 +4、
 /// 单学段知识点 +3 或 +2），共 +112 道，使每个知识点的练习量都能撑起一轮巩固。
 /// 第七轮为难度梯度补缺：题量下限已满，但初中缺入门级基础题、小学缺拔高题，
 /// 按「知识点×学段×难度各不少于 2 题」补 83 道，余 17 道按模块题量反比加厚，共 +100 道。
+/// 第八轮为挑战题扩容：按全部知识点与两个学段均衡补 100 道 challenge 难度题（小学 50、初中 50），
+/// 覆盖阅读、文言、诗词、作文与综合学习五大专题，题意与解析均独立编写。
 /// 题量按知识点重要性权重配给（core:supporting:extension = 4:3:2 下限），测试以权重断言守护。
 /// 内容红线：每题只考一个主知识点；答案与解析必须正确；来源统一诚实标注，
 /// 不宣称真题、名校题或官方题库。
@@ -107,7 +109,7 @@ public enum ChinQuestionBank {
     /// 改动此常量必须同步跑 testFreeTierPolicy，保证免费体验与内购划线一致。
     public static let freeQuestionCount = 3
 
-    public static let all: [ChinQuestion] = primaryReading + middleReading + primaryClassical + middleClassical + primaryPoetry + middlePoetry + primaryWriting + middleWriting + primaryIntegrated + middleIntegrated + batch1ReadingAndClassical + batch2PoetryAndWriting + batch3Integrated + batch4ReadingAndClassical + batch5PoetryAndWriting + batch6Integrated + supplementJunior + supplementPrimary + supplementRoundFive + supplementRoundSix + supplementRoundSeven
+    public static let all: [ChinQuestion] = primaryReading + middleReading + primaryClassical + middleClassical + primaryPoetry + middlePoetry + primaryWriting + middleWriting + primaryIntegrated + middleIntegrated + batch1ReadingAndClassical + batch2PoetryAndWriting + batch3Integrated + batch4ReadingAndClassical + batch5PoetryAndWriting + batch6Integrated + supplementJunior + supplementPrimary + supplementRoundFive + supplementRoundSix + supplementRoundSeven + challengeRoundEight
 
     /// 过滤结果与知识点索引缓存：题目列表在 body 里会被反复求值，避免每次全表扫描。
     private static var questionFilterCache: [String: [ChinQuestion]] = [:]
@@ -1003,5 +1005,120 @@ public enum ChinQuestionBank {
         // 综合性学习 · 材料探究与跨文本（初中 2）
         q("sup4-j-47","integrated",.middle,"integrated.material",.foundation,"拿到两则主题相同、角度不同的材料，首先应当？",["分别概括每则材料的核心意思","直接写出结论","只选其中一则细读","把两则材料抄写合并"],0,"先各自读懂，才谈得上比较与整合。"),
         q("sup4-j-48","integrated",.middle,"integrated.material",.foundation,"跨文本阅读中两则材料观点不一致，较妥当的处理是？",["比较各自的依据与角度，作出辩证分析","认定其中一则一定错误","只选与教材一致的一则","两种观点各写一半，不作判断"],0,"观点不同往往源于角度不同，辨析依据才是关键。")
+    ]
+
+    // MARK: - 第八轮 · 挑战题扩容（小学 50 / 初中 50，全部为 challenge）
+
+    private static let challengeRoundEight: [ChinQuestion] = [
+        // 现代文阅读 · 小学高年级（12）
+        q("challenge-p-01","reading",.primary,"reading.character",.challenge,"文章写母亲“把我的旧球鞋刷了三遍，却把自己的外套随手搭在椅背上”。这组对比主要让我看出？",["母亲更在意我的体面，对自己却很随意","母亲不喜欢那件外套","球鞋比外套更贵","母亲平时不爱收拾"],0,"同样是打理衣物，详略与态度的反差显出母亲把心思留给了我。"),
+        q("challenge-p-02","reading",.primary,"reading.character",.challenge,"他先说自己“一点都不怕”，下文却写他“把攥皱的纸条塞进口袋，又回头看了一眼门”。作者这样写的作用是？",["用动作揭示内心紧张，与自述形成反差","说明他记性不好","交代纸条已经很皱","说明门没有关好"],0,"嘴上的逞强与手上的动作相矛盾，人物因此更真实。"),
+        q("challenge-p-03","reading",.primary,"reading.evidence",.challenge,"要证明“小明是个守信用的人”，下面哪一项证据最有力？",["他答应帮同学带书，第二天一早就把书带来了","他平时成绩很好","他的座位靠近图书角","他喜欢蓝色"],0,"守信用体现在承诺与行动的一致上，第一项直接构成证据。"),
+        q("challenge-p-04","reading",.primary,"reading.evidence",.challenge,"读到“奶奶把碗里的最后一颗红枣夹给我”，若想判断这是关爱而非客气，最该联系下文哪一句？",["她自己碗里只剩一点清汤","红枣是从超市买来的","那天正好是周末","家里的餐具是新的"],0,"自己只剩清汤，说明让出的是真心而非礼节。"),
+        q("challenge-p-05","reading",.primary,"reading.structure",.challenge,"文章先写“我讨厌雨”，结尾却写“我开始盼着下雨”。这种前后变化的结构主要作用是？",["表现认识的变化，使情感线索完整","说明天气变化无常","让文章篇幅更长","让句子读起来更整齐"],0,"首尾情感形成落差，正好勾勒出人物成长的轨迹。"),
+        q("challenge-p-06","reading",.primary,"reading.structure",.challenge,"一篇回忆性文章插叙了“去年冬天的一段往事”，这段插叙最主要的作用是？",["补充背景，帮助理解现在的感受","把文章分成两段","增加出场人物的数量","说明冬天很冷"],0,"插叙补出来龙去脉，现在的情感才有着落。"),
+        q("challenge-p-07","reading",.primary,"reading.title",.challenge,"文章题为《那盏没关的灯》，全文写父亲每晚为我留灯。标题最妙的地方是？",["以一件小物作线索，含蓄承载父爱","点明故事发生的时间","说明家里的电费很贵","批评父亲忘记关灯"],0,"灯既是实物也是情感线索，含蓄比直说更有余味。"),
+        q("challenge-p-08","reading",.primary,"reading.environment",.challenge,"“走廊的灯忽明忽暗，风从窗缝里挤进来，把试卷吹得哗哗响。”这处环境描写主要作用是？",["烘托我等待成绩时的不安","说明教室年久失修","交代考试的具体时间","单纯说明风很大"],0,"昏暗与响动共同制造紧张感，环境在这里服务于心情。"),
+        q("challenge-p-09","reading",.primary,"reading.language",.challenge,"“月亮把银子撒了一地”一句最值得赏析的是？",["把月光比作银子，写出月色的明亮与质感","说明地上真的有银子","只是交代月亮很圆","只是说明夜里很安静"],0,"比喻把无形的月光写成可触的银子，画面因此具体。"),
+        q("challenge-p-10","reading",.primary,"reading.language",.challenge,"“他跑得像风一样快”改成“他冲出教室，鞋底在走廊上蹭出一声急响”，主要升格在？",["用具体动作和声音代替笼统的比较","把句子改得更短了","改变了人物的身份","增加了一个比喻"],0,"从抽象比较转向可听可见的细节，表达更有现场感。"),
+        q("challenge-p-11","reading",.primary,"reading.expository",.challenge,"说明文说“这种桥的跨度可达三百米，相当于三个足球场首尾相接”，主要用的说明方法是？",["列数字并作比较，让跨度更直观","打比方，说明桥很漂亮","分类别，说明桥的种类","下定义，说明桥的功能"],0,"数字给出准确量级，熟悉的事物作比帮助读者想象。"),
+        q("challenge-p-12","reading",.primary,"reading.inquiry",.challenge,"读完《等待一棵树》，有人认为“等待就是浪费时间”。结合文章最合适的回应是？",["文中的等待有明确目标并带来成长，不能简单等同浪费","等待一定比行动更重要","作者写错了，应当删去等待","所有的等待都有意义"],0,"开放探究要回到文本依据，概括出等待的具体价值。"),
+        // 文言文解码 · 小学高年级（4）
+        q("challenge-p-13","classical",.primary,"classical.word",.challenge,"“学而时习之，不亦说乎”中的“说”应理解为？",["同“悦”，愉快","说话","说明","劝说"],0,"这里“说”是通假字，读 yuè，表示内心高兴。"),
+        q("challenge-p-14","classical",.primary,"classical.word",.challenge,"“一狼径去，其一犬坐于前”中“犬”的用法是？",["名词作状语，像狗一样","指狗这种动物","名词作动词，养狗","形容词，凶猛"],0,"“犬坐”是像狗似的蹲坐，名词作状语修饰动作。"),
+        q("challenge-p-15","classical",.primary,"classical.summary",.challenge,"读《学弈》，两人同学下棋结果却不同，主要告诉我们？",["学习要专心致志","下棋非常难","老师教得不好","天赋决定一切"],0,"一人专心一人分心，结果差异正说明专注的重要。"),
+        q("challenge-p-16","classical",.primary,"classical.summary",.challenge,"《两小儿辩日》以“孔子不能决也”作结，这一结尾主要表现？",["孔子实事求是，不强作聪明","孔子知识浅薄","两小儿在撒谎","太阳的距离无法测量"],0,"承认不能判断，恰恰体现实事求是的态度。"),
+        // 古诗词鉴赏 · 小学高年级（8）
+        q("challenge-p-17","poetry",.primary,"poetry.imagery",.challenge,"“接天莲叶无穷碧，映日荷花别样红”中，最能体现画面开阔的是？",["接天、无穷","映日、别样","莲叶、荷花","碧、红"],0,"“接天”写延展到天边，“无穷”写数量无尽，共同撑开画面。"),
+        q("challenge-p-18","poetry",.primary,"poetry.imagery",.challenge,"“月落乌啼霜满天，江枫渔火对愁眠”里，最能烘托旅人愁绪的一组意象是？",["月落、乌啼、霜天","江枫、渔火、客船","落月、江流、青山","乌啼、钟声、夜半"],0,"落月、啼乌与寒霜都带清冷感，与愁眠相互映衬。"),
+        q("challenge-p-19","poetry",.primary,"poetry.word",.challenge,"“春风又绿江南岸”中的“绿”最妙在？",["形容词活用为动词，写出春风带来的生机","说明春天本身是绿色的","只是描写河水的颜色","与“又”字意思重复"],0,"“绿”由颜色词转为动作，写出春天使草木变绿的过程。"),
+        q("challenge-p-20","poetry",.primary,"poetry.word",.challenge,"“鸟宿池边树，僧敲月下门”中“敲”比“推”更耐品，主要因为？",["以声衬静，显出月夜的清幽","敲比推更用力","敲门才能把门打开","推门不符合和尚的身份"],0,"敲门声在静夜里格外清晰，反而把月夜衬得更安静。"),
+        q("challenge-p-21","poetry",.primary,"poetry.technique",.challenge,"“不知细叶谁裁出，二月春风似剪刀”主要运用的手法是？",["比喻与拟人，把春风写成裁缝","夸张，说明叶子很小","对比，突出柳树很矮","设问，答案是什么都没有"],0,"先设问再以剪刀作比，春风被写得像巧手裁工。"),
+        q("challenge-p-22","poetry",.primary,"poetry.technique",.challenge,"“桃花潭水深千尺，不及汪伦送我情”中写潭水千尺的作用是？",["以水深衬托友情更深","说明潭水确有一千尺","描写当地的自然风景","交代送别发生的地方"],0,"以可感的水深作陪衬，无形的情意就有了分量。"),
+        q("challenge-p-23","poetry",.primary,"poetry.emotion",.challenge,"“洛阳亲友如相问，一片冰心在玉壶”表现诗人怎样的品格？",["坚守高洁清白的操守","对洛阳亲友的思念","对沿途风景的喜爱","希望亲友常来探望"],0,"以冰心玉壶自喻，托友人传话表明自己清白高洁的志向。"),
+        q("challenge-p-24","poetry",.primary,"poetry.emotion",.challenge,"“劝君更尽一杯酒，西出阳关无故人”中，诗人的情感基调是？",["惜别中带着牵挂","欢快中带着豪迈","愤怒中带着讽刺","平静中带着冷漠"],0,"一句劝酒藏着对友人前路孤独的担忧，是深情的惜别。"),
+        // 考场作文 · 小学高年级（12）
+        q("challenge-p-25","writing",.primary,"writing.topic",.challenge,"题目《那一刻，我长大了》中，选材最贴题的是？",["写一件让我承担责任、懂得体谅的小事","写我过生日收到礼物","写春游时看到的花","写我家宠物的样子"],0,"“长大”指心理变化，必须写出促成变化的那一件事。"),
+        q("challenge-p-26","writing",.primary,"writing.topic",.challenge,"题目《有你，真好》里的“你”，最适合作文重点的是？",["写清“你”做的一件让我改变的小事","列出“你”的姓名和年龄","逐一介绍“你”的外貌","说明“你”是我的同学"],0,"“真好”要有依据，靠具体事件写出对方带来的改变。"),
+        q("challenge-p-27","writing",.primary,"writing.topic",.challenge,"以“我终于学会了____”为题，下列立意最有深度的是？",["学会一项本领，也学会面对失败","学会做饭，能吃到自己做的菜","学会骑车，可以出去玩","学会游泳，身体更强壮"],0,"题目中的“终于”提示过程，写出挫折与坚持才见深度。"),
+        q("challenge-p-28","writing",.primary,"writing.detail",.challenge,"写“妈妈很辛苦”，下面哪一句最有细节感？",["她把碗浸在热水里，搓了很久，手背被水汽蒸得发红","妈妈每天都很辛苦","妈妈做了很多家务","我非常心疼妈妈"],0,"热水、搓洗、发红的手背把辛苦写成可看见的样子。"),
+        q("challenge-p-29","writing",.primary,"writing.detail",.challenge,"要写出“他紧张”，最有效的描写是？",["他反复咽口水，稿纸被手指捏出了褶","他心里很紧张","他很害怕上台","大家都看着他"],0,"咽口水和捏皱稿纸是可见的反应，比直接下判断更有力。"),
+        q("challenge-p-30","writing",.primary,"writing.detail",.challenge,"细节描写与笼统叙述的根本区别是？",["细节呈现可感的具体样子，笼统叙述只给结论","细节的字数一定更多","细节必须写成对话","细节只能写外貌"],0,"细节让人自己看出结论，笼统叙述则替读者把结论说出。"),
+        q("challenge-p-31","writing",.primary,"writing.structure",.challenge,"写《记一次拔河比赛》，按“赛前—赛中—赛后”安排顺序，主要好处是？",["过程清楚，高潮突出","字数容易达标","人物不会写错","结尾一定能讲道理"],0,"按时间推进便于铺陈，赛中部分自然成为高潮。"),
+        q("challenge-p-32","writing",.primary,"writing.structure",.challenge,"结尾“我望着那根麻绳，忽然懂了：力气往一处使，才叫团队”的作用是？",["点明中心，并与前文比赛相呼应","交代比赛的具体结果","介绍麻绳的来历","引出下一段内容"],0,"由物及理，既收束事件又亮出感悟，是典型的点题结尾。"),
+        q("challenge-p-33","writing",.primary,"writing.language",.challenge,"把“花开了”改写成“墙角的月季悄悄咧开了嘴”，主要运用了？",["拟人，让画面更生动","夸张，说明花很大","比喻，把花比作嘴","设问，引发读者思考"],0,"“咧开了嘴”把花当人写，画面顿时有了情态。"),
+        q("challenge-p-34","writing",.primary,"writing.language",.challenge,"修改作文时，发现“大约有十几个同学左右”，最该删去的是？",["“大约”或“左右”中的一个","“有”字","“同学”一词","“十几个”"],0,"“大约”与“左右”都表估计，同时用就重复了。"),
+        q("challenge-p-35","writing",.primary,"writing.application",.challenge,"写一则请假条，正文中最重要的内容是？",["请假原因、起止时间和请求批准","同学的姓名","当天的天气","学校的建校年份"],0,"请假条以办事为目的，原因和时间缺一不可。"),
+        q("challenge-p-36","writing",.primary,"writing.application",.challenge,"写通知时，落款一般应写在？",["正文右下方，写明单位（或个人）和日期","标题的正上方","正文的第一行","页面的正中间"],0,"落款表明谁在何时发出通知，位置与内容都有约定。"),
+        // 综合性学习 · 小学高年级（14）
+        q("challenge-p-37","integrated",.primary,"integrated.chart",.challenge,"统计图显示四至六月班级借阅量分别是 30、45、60 本。正确的结论是？",["借阅量逐月增加，六月比四月多 30 本","借阅量一直在减少","六月的借阅量最低","三个月合计只有 90 本"],0,"读数要先核对每月数值，再比较差值与总量。"),
+        q("challenge-p-38","integrated",.primary,"integrated.chart",.challenge,"看图表写结论时，最应避免的是？",["把“略有上升”说成“大幅增长”","写出具体数字","说明图表的标题","指出变化的趋势"],0,"转述要忠实于数据幅度，夸大就是失真。"),
+        q("challenge-p-39","integrated",.primary,"integrated.oral",.challenge,"采访校长之前，最应该先做的是？",["明确采访目的，拟出具体问题","准备一份礼物","背熟自我介绍","查看天气预报"],0,"目的决定问题，问题决定采访能否有收获。"),
+        q("challenge-p-40","integrated",.primary,"integrated.oral",.challenge,"同学发言时你没听清，礼貌的做法是？",["等他说完，再请他重复一遍","直接说“你说错了”","转身和别人聊天","立刻打断他提问"],0,"先听完再请求重复，既尊重对方也保证沟通有效。"),
+        q("challenge-p-41","integrated",.primary,"integrated.oral",.challenge,"劝说同学不要乱丢垃圾，最容易让对方接受的说法是？",["指出垃圾会弄脏地面，提议一起放到桶里","批评他不讲卫生","命令他马上捡起来","告诉老师处罚他"],0,"讲清后果并给出可行的共同行动，比指责更容易奏效。"),
+        q("challenge-p-42","integrated",.primary,"integrated.slogan",.challenge,"为“节约用水”设计标语，最恰当的是？",["珍惜每一滴水，从关紧龙头做起","水是一种可再生资源","请大家自觉行动","节约是重要的品质"],0,"标语要切题、简洁、可行动，第一项三者兼备。"),
+        q("challenge-p-43","integrated",.primary,"integrated.slogan",.challenge,"给班级图书角拟对联，上联“一卷书香盈小室”，下联最工整的是？",["满架墨韵伴清风","同学们都来读书","图书角里书很多","今天天气很好"],0,"数量词对数量词，名词对名词，末字平仄也相对。"),
+        q("challenge-p-44","integrated",.primary,"integrated.news",.challenge,"给一则新闻拟标题，最符合要求的是？",["我校举行读书节开幕式","读书节非常热闹","那天的阳光很好","同学们都很高兴"],0,"标题要抓住最主要的事实，而不是感受或环境。"),
+        q("challenge-p-45","integrated",.primary,"integrated.news",.challenge,"新闻的导语通常要交代的是？",["何时、何地、何人、何事等主要事实","记者的个人感受","事件的全部细节","读者的评论"],0,"导语用最简洁的话给出核心事实，细节留待正文。"),
+        q("challenge-p-46","integrated",.primary,"integrated.activity",.challenge,"策划“班级读书分享会”，第一步应确定？",["活动目的和主题","奖品的清单","主持人的服装","拍照的角度"],0,"目的与主题决定后续所有环节，是方案的起点。"),
+        q("challenge-p-47","integrated",.primary,"integrated.activity",.challenge,"活动方案的“流程”部分应写清？",["各环节的时间、内容与负责人","参加者的年龄","学校的占地面积","当天的天气"],0,"流程要可执行，时间、内容、责任人是三要素。"),
+        q("challenge-p-48","integrated",.primary,"integrated.language",.challenge,"“他的写作水平明显改进了”这句话的毛病是？",["搭配不当，“水平”应搭配“提高”","缺少主语","语序不当","重复啰嗦"],0,"“水平”与“改进”不搭配，应改为“水平明显提高了”。"),
+        q("challenge-p-49","integrated",.primary,"integrated.language",.challenge,"“他不但学习好，而且乐于助人。”这句话的关联词使用？",["正确，表示递进关系","错误，应改为“虽然……但是”","错误，应删去关联词","错误，两个分句没有联系"],0,"后一分句在前者基础上更进一步，正是递进关系。"),
+        q("challenge-p-50","integrated",.primary,"integrated.language",.challenge,"“我们要发扬和继承优良传统”这句话的毛病是？",["语序不当，应先“继承”再“发扬”","成分残缺","搭配不当","重复啰嗦"],0,"先承接传统，再推广光大，两个动词有先后逻辑。"),
+        // 现代文阅读 · 初中（12）
+        q("challenge-j-01","reading",.middle,"reading.character",.challenge,"小说写人物“把脸转向窗外，手指在桌沿上一连敲了几下才开口”，这处细节主要表现？",["他内心迟疑，正在斟酌措辞","他喜欢敲桌子","窗外有好看的景色","桌面不平整"],0,"转向窗外与敲桌的动作共同写出开口前的犹豫。"),
+        q("challenge-j-02","reading",.middle,"reading.character",.challenge,"“他嘴上说着不在乎，却把那张证书擦了又擦”，这种写法的作用是？",["以外在动作反衬内心在意，使人物更立体","说明证书很脏","表现他爱干净","强调他为人谦虚"],0,"言语与动作相悖，反差让人物性格更丰满可信。"),
+        q("challenge-j-03","reading",.middle,"reading.evidence",.challenge,"要论证“这篇文章的线索是灯光”，最有力的依据是？",["文中多次写到灯光，且它贯穿情节转折","文中提到过夜晚","文章篇幅很长","作者喜欢写灯"],0,"线索须反复出现并串联情节，单纯提到不足以证明。"),
+        q("challenge-j-04","reading",.middle,"reading.evidence",.challenge,"阅读议论性文本时，判断某句是否是中心论点，最可靠的办法是？",["看它能否统摄全文观点并有论据支撑","看它是否出现在开头","看它是不是最长的一句","看它有没有使用修辞"],0,"中心论点的地位由统摄力与论据决定，与位置和长度无关。"),
+        q("challenge-j-05","reading",.middle,"reading.structure",.challenge,"文章开头写“我至今还记得那扇门”，结尾又写“那扇门一直为我留着”。这样安排的好处是？",["首尾呼应，使“门”的象征意义完整","增加文章的字数","说明门做得结实","交代作者的住处"],0,"同一物象首尾出现，形成呼应并深化象征含义。"),
+        q("challenge-j-06","reading",.middle,"reading.structure",.challenge,"记叙文中插叙一段回忆，若删去它，最可能损失的是？",["人物行为的动机与情感的来龙去脉","故事的主要情节","文章的标题","结尾设置的悬念"],0,"插叙承担补充背景的功能，删去后人物动机就失去依据。"),
+        q("challenge-j-07","reading",.middle,"reading.title",.challenge,"标题《消失的钟声》与文中“老钟被拆，但上课的节律还在”相照应，标题的深意是？",["有形之物消失，精神秩序仍在","钟声确实听不见了","学校换了新设备","作者批评拆钟的人"],0,"“消失”指向实物，仍在的是节律，标题由此形成张力。"),
+        q("challenge-j-08","reading",.middle,"reading.language",.challenge,"赏析“风把他的影子拉得很长，像一条不肯回头的路”，最重要的是？",["抓住比喻，分析它表现的人物心境","说明影子在阳光下会变长","指出句中使用了逗号","判断这是一个长句"],0,"赏析要落到表达效果，比喻指向的是人物决绝的心境。"),
+        q("challenge-j-09","reading",.middle,"reading.expository",.challenge,"“桥的宽度约 8 米，可并行两辆卡车”一句的主要说明方法是？",["列数字并作比较，使宽度直观","打比方，写桥很美","下定义，说明桥的功能","分类别，介绍桥的种类"],0,"数字提供准确信息，两辆卡车帮助读者建立直观印象。"),
+        q("challenge-j-10","reading",.middle,"reading.expository",.challenge,"“这种材料轻如蝉翼，却可承受百斤重物”中“却”字强调？",["轻与承重的反差，突出材料性能优异","这种材料很多","重量并不重要","蝉翼非常轻"],0,"转折词把两个相反特点并列，反差正是说明的重点。"),
+        q("challenge-j-11","reading",.middle,"reading.argumentative",.challenge,"议论文中，论据的作用最准确的表述是？",["用来证明论点，使观点有依据","用来装饰文章","用来引出话题","用来抒发感情"],0,"论据是论点的支撑，缺乏论据的观点难以成立。"),
+        q("challenge-j-12","reading",.middle,"reading.inquiry",.challenge,"文章结尾说“有些路必须一个人走”。结合全文，最合理的理解是？",["成长中的某些责任与选择无法由他人代替","作者主张不与任何人交往","道路确实非常狭窄","所有人都应当独自旅行"],0,"探究题要联系主旨，把“路”理解为成长中的独立承担。"),
+        // 文言文解码 · 初中（14）
+        q("challenge-j-13","classical",.middle,"classical.word",.challenge,"“先帝不以臣卑鄙”中“卑鄙”的意思是？",["身份低微、见识短浅","品行恶劣","地位低下却品德高尚","说话粗鲁"],0,"古今异义：这里的“卑鄙”指地位与识见，不含道德评价。"),
+        q("challenge-j-14","classical",.middle,"classical.word",.challenge,"“属予作文以记之”中的“属”通？",["嘱，嘱托","主，主张","数，多次","蜀，四川"],0,"“属”通“嘱”，读 zhǔ，意为叮嘱我写文章记录此事。"),
+        q("challenge-j-15","classical",.middle,"classical.function",.challenge,"“予独爱莲之出淤泥而不染”中“之”的用法是？",["结构助词，取消句子独立性","代词，指代莲花","动词，到","助词，相当于“的”"],0,"“之”放在主谓之间，使“莲出淤泥而不染”作宾语。"),
+        q("challenge-j-16","classical",.middle,"classical.function",.challenge,"“不以物喜，不以己悲”中的“以”意思是？",["因为","用","把","来"],0,"“以”表原因，全句说不为外物和自身得失所动。"),
+        q("challenge-j-17","classical",.middle,"classical.function",.challenge,"“人不知而不愠”中的“而”表示？",["转折，却","并列，并且","承接，然后","修饰，地"],0,"别人不了解自己却不恼怒，前后是转折关系。"),
+        q("challenge-j-18","classical",.middle,"classical.sentence",.challenge,"“何陋之有”的正常语序是？",["有何陋","有何之陋","之有何陋","何有之陋"],0,"疑问代词作宾语前置，“之”是提宾标志。"),
+        q("challenge-j-19","classical",.middle,"classical.sentence",.challenge,"“微斯人，吾谁与归”中“吾谁与归”属于？",["宾语前置，即“吾与谁归”","判断句","被动句","省略句"],0,"介词“与”的宾语“谁”前置，译过来是“我同谁一道呢”。"),
+        q("challenge-j-20","classical",.middle,"classical.sentence",.challenge,"“山峦为晴雪所洗”的句式特点是？",["“为……所”表被动","判断句","宾语前置句","状语后置句"],0,"“为……所”是文言被动句的典型标志。"),
+        q("challenge-j-21","classical",.middle,"classical.translation",.challenge,"“不以物喜，不以己悲”翻译最准确的是？",["不因外物好坏和自己得失而或喜或悲","不因为东西而高兴，不因为自己而悲伤","不要喜欢外物，不要厌恶自己","事物不会使人高兴，自己也不会悲伤"],0,"两句都省略了主语，翻译时要补出并译准“以”的原因义。"),
+        q("challenge-j-22","classical",.middle,"classical.translation",.challenge,"“庭下如积水空明，水中藻、荇交横”的翻译要点是？",["把月光比作积水，把竹影比作藻荇，写出月色澄澈","庭院里真的积了一层水","水里长着藻和荇","积水虽然明亮但很浅"],0,"这是写月色的比喻句，须还原本体才能译对。"),
+        q("challenge-j-23","classical",.middle,"classical.translation",.challenge,"“劳其筋骨，饿其体肤”的正确翻译是？",["使他的筋骨劳累，使他的肌肤挨饿","劳动他的筋骨，饥饿他的皮肤","他的筋骨很累，皮肤很饿","让筋骨去劳动，让体肤挨饿"],0,"“劳”“饿”都是使动用法，要译成“使……”。"),
+        q("challenge-j-24","classical",.middle,"classical.summary",.challenge,"《曹刿论战》中曹刿认为可以一战的依据是？",["小大之狱，虽不能察，必以情","齐军人数众多","鲁庄公衣食用度充足","长勺之地易守难攻"],0,"曹刿看重的是司法公正带来的民心，而非物质或地形。"),
+        q("challenge-j-25","classical",.middle,"classical.summary",.challenge,"《邹忌讽齐王纳谏》中邹忌由家事推及国事，采用的说理方式是？",["以小见大、设喻类比，委婉劝谏","直接批评齐王过失","列举统计数据进行论证","引用名言压服对方"],0,"用自身受蒙蔽的小事类比国事，既形象又易于被接受。"),
+        q("challenge-j-26","classical",.middle,"classical.appreciation",.challenge,"《岳阳楼记》先写迁客骚人的悲喜，再写“古仁人之心”，这种写法的主要作用是？",["以对比衬托作者旷达的胸襟","说明岳阳楼景色多变","批评迁客骚人过于敏感","交代文章写作的时间"],0,"两种心境形成对照，古仁人的境界因此更加鲜明。"),
+        // 古诗词鉴赏 · 初中（8）
+        q("challenge-j-27","poetry",.middle,"poetry.imagery",.challenge,"“大漠孤烟直，长河落日圆”中“直”与“圆”两字的表达效果是？",["以极简的线条写出边塞的开阔与宁静","说明烟很直、太阳很圆","表现边塞风很大","说明时间还很早"],0,"直线与圆弧相互映衬，把辽阔与静穆写得如在眼前。"),
+        q("challenge-j-28","poetry",.middle,"poetry.imagery",.challenge,"“蒹葭苍苍，白露为霜”营造的氛围是？",["清冷朦胧，带着追寻的惆怅","热烈欢快","阴森恐怖","富丽堂皇"],0,"芦苇苍苍、白露成霜，秋水朦胧中透出可望不可即的怅惘。"),
+        q("challenge-j-29","poetry",.middle,"poetry.word",.challenge,"“采菊东篱下，悠然见南山”中“见”字比“望”更妙，因为？",["无意中抬眼所见，写出心境的闲适","“见”比“望”看得更清楚","“望”字不合平仄","“见”说明诗人视力好"],0,"“见”是不期然而然，正与“悠然”的心境相合。"),
+        q("challenge-j-30","poetry",.middle,"poetry.word",.challenge,"“感时花溅泪，恨别鸟惊心”中“溅”“惊”两字运用了？",["移情于物，把人的悲苦投射到花鸟上","比喻，说花和鸟真的会哭","夸张，说明花开得很多","对偶，仅仅追求形式工整"],0,"花鸟本是乐景，因诗人伤时而被赋予人的哀感。"),
+        q("challenge-j-31","poetry",.middle,"poetry.technique",.challenge,"“忽如一夜春风来，千树万树梨花开”写雪的手法主要是？",["以春花喻冬雪，化寒冷为烂漫","实写梨花在春天盛开","拟人，写春风很调皮","对比，说明春天来得早"],0,"以梨花比雪花，奇丽的想象让边塞雪景顿生春意。"),
+        q("challenge-j-32","poetry",.middle,"poetry.technique",.challenge,"“沉舟侧畔千帆过，病树前头万木春”蕴含的哲理是？",["新事物必将取代旧事物，应当乐观向前","病树一定会开花","沉船的数量很多","春天到来得非常快"],0,"以沉舟病树与千帆万木对照，写出新陈代谢的规律。"),
+        q("challenge-j-33","poetry",.middle,"poetry.emotion",.challenge,"“安得广厦千万间，大庇天下寒士俱欢颜”表达的是？",["推己及人的博大情怀与忧民之心","诗人想拥有很多房子","诗人对寒冷十分抱怨","诗人对朋友深怀思念"],0,"由自身困顿想到天下寒士，境界由小我推向大我。"),
+        q("challenge-j-34","poetry",.middle,"poetry.emotion",.challenge,"“烽火连三月，家书抵万金”中“抵万金”强调的是？",["战乱中亲人音信的珍贵","家书可以卖出好价钱","黄金价格已经下跌","书信写得非常长"],0,"以万金作比，突出音信难通时一封家书的无价。"),
+        // 考场作文 · 初中（10）
+        q("challenge-j-35","writing",.middle,"writing.topic",.challenge,"作文题《这才是少年应有的模样》，下列立意最深刻的是？",["敢于担当、愿意付出，才是少年该有的样子","长得高、跑得快就是少年模样","穿着校服才像少年","少年就应该尽情玩耍"],0,"“应有”指向价值判断，写出精神气质才有深度。"),
+        q("challenge-j-36","writing",.middle,"writing.topic",.challenge,"材料作文给出“幼苗在石缝中生长”的材料，最佳立意角度是？",["在逆境中坚持向上，表现顽强的生命力","石缝非常狭窄","幼苗需要及时浇水","植物都会自然生长"],0,"要从材料提炼象征意义，落到逆境与坚持上。"),
+        q("challenge-j-37","writing",.middle,"writing.detail",.challenge,"写“他终于成功了”，下面哪段最有画面感？",["他松开攥了一路的手，掌心的纸已被汗浸软，却一个字也没糊","他心里非常激动","他十分开心","大家都夸奖他"],0,"攥紧的手与被汗浸软的纸把漫长等待写成具体瞬间。"),
+        q("challenge-j-38","writing",.middle,"writing.detail",.challenge,"细节描写要“选准瞬间”，意思是？",["抓住最能表现情感的一个动作或表情写具体","把每一秒钟都写下来","只写最热闹的场面","尽量多用形容词"],0,"细节不在于多，而在于选到最能承载情感的那一点。"),
+        q("challenge-j-39","writing",.middle,"writing.structure",.challenge,"议论文采用“提出问题—分析问题—解决问题”的结构，其好处是？",["论证层次清晰，读者容易跟随思路","显得字数更多","便于大量使用修辞","结尾可以不写"],0,"三段式对应论证逻辑，使说理层层推进。"),
+        q("challenge-j-40","writing",.middle,"writing.structure",.challenge,"记叙文以一件旧物贯穿全文，开头、中间、结尾都写它，这种结构叫？",["线索式结构，以物串联情节与情感","总分总结构","倒叙结构","插叙结构"],0,"物象反复出现并承载情感，就构成了线索式结构。"),
+        q("challenge-j-41","writing",.middle,"writing.application",.challenge,"写倡议书时，正文末尾通常应包含？",["具体可行的倡议内容与呼吁","一段与主题无关的抒情","作者的完整履历","对天气的说明"],0,"倡议重在可执行，结尾要给出明确号召。"),
+        q("challenge-j-42","writing",.middle,"writing.application",.challenge,"写演讲稿与写一般作文最大的不同是？",["要有听众意识，语言便于口头表达","可以完全不写标题","字数一定要更少","不能使用任何标点"],0,"演讲是面对听众的口头表达，语言的现场感尤为重要。"),
+        q("challenge-j-43","writing",.middle,"writing.argument",.challenge,"议论文中“事实论据”与“道理论据”的区别是？",["前者是具体事例或数据，后者是公认的道理、名言","前者一定比后者长","后者不能出现文字","两者完全没有区别"],0,"事实靠实例说话，道理靠公认判断支撑，二者常配合使用。"),
+        q("challenge-j-44","writing",.middle,"writing.argument",.challenge,"从材料形成观点，最关键的一步是？",["提炼材料背后的共同本质，作出可论证的判断","把材料原样抄一遍","给材料多加几个形容词","把材料平均分成几段"],0,"观点是对材料本质的概括，不能停留在复述层面。"),
+        // 综合性学习 · 初中（6）
+        q("challenge-j-45","integrated",.middle,"integrated.chart",.challenge,"调查显示喜欢阅读的学生中 80% 每天阅读超过 30 分钟。能否据此推出“阅读使人成绩好”？",["不能，图表只显示阅读时长，未提供成绩数据","能，阅读一定会提高成绩","能，比例足够高就行","不能，因为样本数量太少"],0,"相关不等于因果，缺少成绩数据时不能下因果结论。"),
+        q("challenge-j-46","integrated",.middle,"integrated.chart",.challenge,"折线图显示某月 1—5 日气温依次为 12、14、13、16、18℃。正确的描述是？",["整体波动上升，5 日最高","气温持续下降","每天恰好升高 2℃","5 日气温最低"],0,"逐日读数是基础，概括趋势时要同时照顾波动与整体方向。"),
+        q("challenge-j-47","integrated",.middle,"integrated.slogan",.challenge,"为“校园垃圾分类”拟标语，最符合简洁、有号召力要求的是？",["分一分，校园更清爽","垃圾需要进行分类处理","请大家自觉行动起来","分类是环保的重要举措"],0,"短句朗朗上口，既点明行为又给出结果。"),
+        q("challenge-j-48","integrated",.middle,"integrated.language",.challenge,"“为了防止事故不再发生，学校加强了管理”的毛病是？",["否定不当，应删去“不再”","搭配不当","缺少主语","语序不当"],0,"“防止”与“不再”连用把意思说反了。"),
+        q("challenge-j-49","integrated",.middle,"integrated.language",.challenge,"“他那认真的神情和洪亮的声音，至今还浮现在我眼前”的毛病是？",["搭配不当，声音不能“浮现在眼前”","缺少主语","语序不当","重复啰嗦"],0,"并列成分要分别与谓语搭配，声音只能“回响在耳边”。"),
+        q("challenge-j-50","integrated",.middle,"integrated.material",.challenge,"两则材料分别强调“读书要广”与“读书要精”，综合性学习中最恰当的处理是？",["辨析二者角度，提出广读与精读结合的看法","认定其中一则一定有错","只采用第一则材料","把两则材料并列抄写"],0,"材料角度不同往往可以互补，整合比取舍更有价值。")
     ]
 }

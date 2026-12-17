@@ -125,7 +125,7 @@ struct ChinFeatureView: View {
             aboutRow("学习活动库", "\(ChinDailyTaskCatalog.all.count) 个每日任务")
             Divider()
             ChinLegalLinksView()
-            Text("ChinTop · 语文登顶  v1.0.0\n© 2026 Top King. All rights reserved.")
+            Text("ChinTop · 语文登顶  v1.1.0\n© 2026 Top King. All rights reserved.")
                 .font(ChinFont.caption)
                 .foregroundStyle(Color.chinInkSoft)
                 .fixedSize(horizontal: false, vertical: true)

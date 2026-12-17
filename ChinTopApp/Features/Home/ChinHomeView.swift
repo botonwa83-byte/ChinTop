@@ -6,6 +6,7 @@ struct ChinHomeView: View {
     @EnvironmentObject private var learning: ChinLearningStore
     @EnvironmentObject private var purchase: ChinPurchaseManager
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var gridWidth: CGFloat = 0
     @State private var showPaywall = false
 
     private var task: ChinDailyTask { learning.todayTask }
@@ -279,11 +280,12 @@ struct ChinHomeView: View {
                 .buttonStyle(.plain)
             }
         }
+        .chinMeasureWidth($gridWidth)
     }
 
-    /// 折叠屏合盖时保持两列，展开（regular）时改为四列，避免卡片被过度拉伸。
+    /// iPhone Duo 合盖（外屏）两列，展开（内屏）或大屏四列，避免卡片被过度拉伸。
     private var shortcutColumns: [GridItem] {
-        let count = sizeClass == .regular ? 4 : 2
+        let count = (sizeClass == .regular || gridWidth >= 600) ? 4 : 2
         return Array(repeating: GridItem(.flexible(), spacing: ChinSpacing.md), count: count)
     }
 }

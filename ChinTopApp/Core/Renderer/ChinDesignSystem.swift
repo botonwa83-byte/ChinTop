@@ -71,6 +71,26 @@ extension View {
     }
 }
 
+/// iPhone Duo 这类折叠屏展开后，horizontalSizeClass 未必变成 .regular，
+/// 需要在不影响布局的前提下读取容器真实宽度。
+enum ChinWidthPreferenceKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+extension View {
+    func chinMeasureWidth(_ width: Binding<CGFloat>) -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear.preference(key: ChinWidthPreferenceKey.self, value: proxy.size.width)
+            }
+        )
+        .onPreferenceChange(ChinWidthPreferenceKey.self) { width.wrappedValue = $0 }
+    }
+}
+
 private struct ChinReadableWidthModifier: ViewModifier {
     let maxWidth: CGFloat
     @Environment(\.horizontalSizeClass) private var sizeClass
